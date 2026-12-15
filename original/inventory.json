@@ -1,0 +1,838 @@
+[
+  {
+    "index": 0,
+    "file": "Base Labeled V2.stl.stl",
+    "triangles": 6156,
+    "sha256": "ad719917e05ea609c2ab01e162f29756dc58b14bd9b16e99c73c8e35943ad245",
+    "print_roll": 0,
+    "rotated_min": [
+      653.4071655273438,
+      51.75297927856445,
+      0.0
+    ],
+    "local_size": [
+      200.0,
+      150.0,
+      44.0
+    ],
+    "local_to_case": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "source_volume": 338599.192
+  },
+  {
+    "index": 1,
+    "file": "Bottom Middle Support V7.stl.stl",
+    "triangles": 9372,
+    "sha256": "d7fb0ac82d71c694b7ee8a18f2dc37dd79aaa2f3eafc1805ead6b29a623f5ddd",
+    "print_roll": -4,
+    "rotated_min": [
+      660.1042837527948,
+      -224.66357782279394,
+      0.0
+    ],
+    "local_size": [
+      200.972,
+      179.6012,
+      26.189
+    ],
+    "local_to_case": [
+      [
+        0.0,
+        1.0,
+        0.0,
+        10.2
+      ],
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        58.023
+      ],
+      [
+        -1.0,
+        -0.0,
+        -0.0,
+        233.07
+      ]
+    ],
+    "source_volume": 196031.844
+  },
+  {
+    "index": 2,
+    "file": "Case Top Cover Vent Ver 2.stl.stl",
+    "triangles": 2444,
+    "sha256": "d43a24f17f634abd402f4f537b94a3163038849ffb1477422110d86175bed890",
+    "print_roll": 0,
+    "rotated_min": [
+      961.2933959960938,
+      -586.6055908203125,
+      0.0
+    ],
+    "local_size": [
+      131.0001,
+      181.0,
+      4.0
+    ],
+    "local_to_case": [
+      [
+        0.0,
+        1.0,
+        0.0,
+        9.5
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        9.5
+      ],
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        359.8
+      ]
+    ],
+    "source_volume": 64927.089
+  },
+  {
+    "index": 3,
+    "file": "Case Top Half Turzx ver. 3.stl.stl",
+    "triangles": 6014,
+    "sha256": "2268b74d3e12eca75676cee9cfcaf09053b037be08ddb07ad7e7fb178695b321",
+    "print_roll": -27.73365,
+    "rotated_min": [
+      223.60155880513858,
+      232.08307091508902,
+      0.0
+    ],
+    "local_size": [
+      200.0,
+      150.0,
+      139.0
+    ],
+    "local_to_case": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        209.0
+      ]
+    ],
+    "source_volume": 375953.362
+  },
+  {
+    "index": 4,
+    "file": "GPU Air Deflector Mod.stl.stl",
+    "triangles": 2500,
+    "sha256": "ea44b45673712919fb0eedb39772437130116424de51d7f8d255b7a09493710a",
+    "print_roll": -40,
+    "rotated_min": [
+      501.08621077535423,
+      -104.82053679587484,
+      0.0
+    ],
+    "local_size": [
+      304.0021,
+      33.0004,
+      39.999
+    ],
+    "local_to_case": [
+      [
+        -0.0,
+        -1.0,
+        -0.0,
+        153.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        10.0
+      ],
+      [
+        -1.0,
+        -0.0,
+        -0.0,
+        348.0
+      ]
+    ],
+    "source_volume": 61793.205
+  },
+  {
+    "index": 5,
+    "file": "Hazard 12WHVPWR Cover (1).stl.stl",
+    "triangles": 3260,
+    "sha256": "35aaedfeb79026f0bf2510823b5fea09462c6c977e9175204dc7fd52708bb2b8",
+    "print_roll": 0,
+    "rotated_min": [
+      194.8910675048828,
+      -450.6741638183594,
+      0.0
+    ],
+    "local_size": [
+      23.05,
+      32.991,
+      5.6003
+    ],
+    "local_to_case": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        -5.65
+      ],
+      [
+        -0.0,
+        -1.0,
+        -0.0,
+        68.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        236.2
+      ]
+    ],
+    "source_volume": 1425.185
+  },
+  {
+    "index": 6,
+    "file": "IO Body part A VER 3.stl.stl",
+    "triangles": 6130,
+    "sha256": "17302cd97025cff397e1a925d700aa2772d5df30060a57666d343f096dd38c39",
+    "print_roll": 0,
+    "rotated_min": [
+      25.62325668334961,
+      -450.73565673828125,
+      0.0
+    ],
+    "local_size": [
+      118.197,
+      31.0,
+      15.998
+    ],
+    "local_to_case": [
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        176.85
+      ],
+      [
+        -0.0,
+        -1.0,
+        -0.0,
+        35.0
+      ],
+      [
+        -1.0,
+        -0.0,
+        -0.0,
+        170.85
+      ]
+    ],
+    "source_volume": 11815.281
+  },
+  {
+    "index": 7,
+    "file": "IO Body part B VER 4 labeled (1).stl.stl",
+    "triangles": 7286,
+    "sha256": "5ac7c1cd59ee4c7b41758f00975123dbce13e140f19377192e55bbea5475b8e8",
+    "print_roll": 0,
+    "rotated_min": [
+      24.292638778686523,
+      -413.4250793457031,
+      0.0
+    ],
+    "local_size": [
+      118.134,
+      31.0,
+      16.059
+    ],
+    "local_to_case": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        160.79
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        4.0
+      ],
+      [
+        -1.0,
+        -0.0,
+        -0.0,
+        170.78798
+      ]
+    ],
+    "source_volume": 12362.984
+  },
+  {
+    "index": 8,
+    "file": "IO Shield.stl.stl",
+    "triangles": 252,
+    "sha256": "0d7aa1ac0d1b41448840bb367966f8aa49a5bdd0fd8d7b38a910a6154d960568",
+    "print_roll": 0,
+    "rotated_min": [
+      77.425048828125,
+      -532.6630859375,
+      0.0
+    ],
+    "local_size": [
+      164.0,
+      15.0,
+      12.0
+    ],
+    "local_to_case": [
+      [
+        -0.0,
+        -1.0,
+        -0.0,
+        195.98
+      ],
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        100.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        44.95
+      ]
+    ],
+    "source_volume": 11535.014
+  },
+  {
+    "index": 9,
+    "file": "Main body top 5070ti.stl.stl",
+    "triangles": 5614,
+    "sha256": "dc15429edee0c548b4102b85d8b5b0525be0836b46c7360192280b30b38040fa",
+    "print_roll": -21.611344,
+    "rotated_min": [
+      81.72260533552465,
+      -201.8202040859592,
+      0.0
+    ],
+    "local_size": [
+      200.0,
+      150.0,
+      139.0
+    ],
+    "local_to_case": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        209.0
+      ]
+    ],
+    "source_volume": 397247.88
+  },
+  {
+    "index": 10,
+    "file": "Power and GPU Bracket.stl.stl",
+    "triangles": 2876,
+    "sha256": "c69f458a111aee0f6e8bda406bb29e2b3cd789efa52e86127135ee0a3ce69e40",
+    "print_roll": 0,
+    "rotated_min": [
+      46.28529739379883,
+      -583.57080078125,
+      0.0
+    ],
+    "local_size": [
+      179.8,
+      41.8,
+      15.0
+    ],
+    "local_to_case": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        10.1
+      ],
+      [
+        -0.0,
+        -1.0,
+        -0.0,
+        51.9
+      ],
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        43.5
+      ]
+    ],
+    "source_volume": 28645.641
+  },
+  {
+    "index": 11,
+    "file": "Resized MOBO Bracket.stl.stl",
+    "triangles": 2746,
+    "sha256": "271035a08e07650ebfb35314ac0511a1ab0bbe897b6c0724593790ad122d0fb6",
+    "print_roll": 0,
+    "rotated_min": [
+      45.34082794189453,
+      -537.528564453125,
+      0.0
+    ],
+    "local_size": [
+      179.6,
+      71.798,
+      5.0
+    ],
+    "local_to_case": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        10.2
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        68.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        32.0
+      ]
+    ],
+    "source_volume": 25288.519
+  },
+  {
+    "index": 12,
+    "file": "Size corrected Bottom Power Bracket.stl.stl",
+    "triangles": 1600,
+    "sha256": "54b6f144caad7906412c493c13ff99b3c6318e595cfb8d2bfb1025383b6f51e9",
+    "print_roll": 0,
+    "rotated_min": [
+      342.831298828125,
+      -168.11825561523438,
+      0.0
+    ],
+    "local_size": [
+      191.6,
+      87.6,
+      13.0
+    ],
+    "local_to_case": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        4.2
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        58.2
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        214.0
+      ]
+    ],
+    "source_volume": 49742.652
+  },
+  {
+    "index": 13,
+    "file": "Size corrected Lid No Vent.stl.stl",
+    "triangles": 1138,
+    "sha256": "aa090c4584b1b059119bfae1724144021e608345b888273eebb862f4de53f70f",
+    "print_roll": 0,
+    "rotated_min": [
+      370.6549987792969,
+      -892.2601318359375,
+      4.440892098500626e-16
+    ],
+    "local_size": [
+      131.0,
+      181.0,
+      4.0
+    ],
+    "local_to_case": [
+      [
+        0.0,
+        1.0,
+        0.0,
+        9.5
+      ],
+      [
+        -1.0,
+        -0.0,
+        -0.0,
+        140.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        355.8
+      ]
+    ],
+    "source_volume": 90833.753
+  },
+  {
+    "index": 14,
+    "file": "Size corrected Top Power Bracket.stl.stl",
+    "triangles": 1148,
+    "sha256": "c528511f4b983c0dd3647ec7facd89d22aa63482571a91beb65fa97bba68be10",
+    "print_roll": 0,
+    "rotated_min": [
+      340.3876953125,
+      -263.56427001953125,
+      0.0
+    ],
+    "local_size": [
+      190.0,
+      80.9,
+      12.0
+    ],
+    "local_to_case": [
+      [
+        -1.0,
+        -0.0,
+        -0.0,
+        195.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        58.2
+      ],
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        346.0
+      ]
+    ],
+    "source_volume": 37112.793
+  },
+  {
+    "index": 15,
+    "file": "Top Middle Support V5.stl.stl",
+    "triangles": 17276,
+    "sha256": "7b4a455a664d7f0ada6c602854c1a680d7da50fba08565c376069f475683744d",
+    "print_roll": 10.137433,
+    "rotated_min": [
+      916.9856233719729,
+      -430.82302306087865,
+      0.0
+    ],
+    "local_size": [
+      179.7,
+      135.1,
+      20.0209
+    ],
+    "local_to_case": [
+      [
+        -1.0,
+        -0.0,
+        -0.0,
+        189.9
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        51.97
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        211.0
+      ]
+    ],
+    "source_volume": 135726.686
+  },
+  {
+    "index": 16,
+    "file": "Top Size corrected.stl.stl",
+    "triangles": 8870,
+    "sha256": "9ee2b71a4753076a336b0e2b6608ada6742e2d369d96e49e5483b67c74e74fe6",
+    "print_roll": -35,
+    "rotated_min": [
+      811.7116459179017,
+      -71.33400814965471,
+      0.0
+    ],
+    "local_size": [
+      150.0,
+      200.0,
+      12.0
+    ],
+    "local_to_case": [
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        -1.0,
+        -0.0,
+        -0.0,
+        150.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        348.0
+      ]
+    ],
+    "source_volume": 127812.14
+  },
+  {
+    "index": 17,
+    "file": "Top Vent Mesh Frame.stl.stl",
+    "triangles": 1196,
+    "sha256": "23296c70bd087184be16a2f746dad7e737148677161e13a705eebfd5edf870ea",
+    "print_roll": 0,
+    "rotated_min": [
+      1104.8924560546875,
+      -581.7041015625,
+      0.0
+    ],
+    "local_size": [
+      49.0,
+      176.0,
+      1.5
+    ],
+    "local_to_case": [
+      [
+        0.0,
+        1.0,
+        0.0,
+        12.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        86.5
+      ],
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        358.1
+      ]
+    ],
+    "source_volume": 2976.025
+  },
+  {
+    "index": 18,
+    "file": "Turzx plug Ver 2.stl.stl",
+    "triangles": 3772,
+    "sha256": "a1ba95ef9cde7aca46c8197f419744c5e05871bf39906d4ca6f828152706de78",
+    "print_roll": -32.451048,
+    "rotated_min": [
+      253.36905062005857,
+      340.7301636389615,
+      0.0
+    ],
+    "local_size": [
+      85.0,
+      8.5,
+      10.4
+    ],
+    "local_to_case": [
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        128.4
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        2.3
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        239.64
+      ]
+    ],
+    "source_volume": 7344.979
+  },
+  {
+    "index": 19,
+    "file": "main body bottom IO mod Ver 6.stl.stl",
+    "triangles": 17838,
+    "sha256": "c5483f97fdbbfc11ed2de699f6a5eb832a98c8a6fcae57cba49a1549ccae506d",
+    "print_roll": -28.618215,
+    "rotated_min": [
+      -51.53217746166942,
+      83.2811606256051,
+      0.0
+    ],
+    "local_size": [
+      200.0,
+      150.0,
+      170.0
+    ],
+    "local_to_case": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        44.0
+      ]
+    ],
+    "source_volume": 399719.339
+  },
+  {
+    "index": 20,
+    "file": "main body bottom IO mod v2.stl.stl",
+    "triangles": 18088,
+    "sha256": "410bed006158b42fcff3e5b7ecf255ba5154b59bd0729e0d010b3b7ab92c4788",
+    "print_roll": -22.233374,
+    "rotated_min": [
+      823.913013283376,
+      435.3334390115363,
+      0.0
+    ],
+    "local_size": [
+      200.0001,
+      150.0004,
+      170.0
+    ],
+    "local_to_case": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        44.0
+      ]
+    ],
+    "source_volume": 377479.713
+  },
+  {
+    "index": 21,
+    "file": "obj_15_Graphics card air deflector.step.stl.stl",
+    "triangles": 13906,
+    "sha256": "b89c9b5ccece7bbc36943bf01daf41748928498c51d20d34f53854b06f7e7e71",
+    "print_roll": -45,
+    "rotated_min": [
+      504.0684021158615,
+      -482.75146483366143,
+      0.0
+    ],
+    "local_size": [
+      304.0001,
+      33.0,
+      40.0
+    ],
+    "local_to_case": [
+      [
+        -0.0,
+        -1.0,
+        -0.0,
+        153.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        10.0
+      ],
+      [
+        -1.0,
+        -0.0,
+        -0.0,
+        348.0
+      ]
+    ],
+    "source_volume": 63346.7
+  }
+]

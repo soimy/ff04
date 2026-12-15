@@ -1,0 +1,237 @@
+{
+  "units": "mm, mm^3",
+  "model": "RX9070",
+  "case": "FF04_PRIME_2x3x_Adaptive",
+  "source": "RX9070_Measure_实测.pdf",
+  "measured_9070_mm": {
+    "W_to_E": [
+      43,
+      85
+    ],
+    "B_to_E": 35.6,
+    "B_to_I": 17,
+    "W_to_I": [
+      43,
+      64,
+      85,
+      107
+    ],
+    "B_to_video": 8.9,
+    "B_to_T": 10.5,
+    "W_to_T1": 51.7,
+    "T1_to_T3": 57,
+    "A_to_P1": 185.7,
+    "A_to_P2": 205.7,
+    "A_to_L": 312,
+    "H": 10.6,
+    "D": 0,
+    "A_to_F": 46,
+    "beyond_W": 8,
+    "beyond_B": 14.5
+  },
+  "rx_9070_coordinates": {
+    "OutsideA": 39.0,
+    "OutsideB": 81.0,
+    "OutsideY": 15.4,
+    "InnerY": 34.0,
+    "PortY": 42.1,
+    "TailX": 47.7,
+    "TailPitch": 28.5,
+    "TopRowY": 40.5,
+    "CardLength": 312,
+    "PcieStart": 46,
+    "FirstSocket": 185.7,
+    "SecondSocket": 205.7,
+    "SocketX": -4.0,
+    "SocketY": 40.4,
+    "SeatZ": 43.5,
+    "Outboard": 8,
+    "RearOverhang": 14.5,
+    "InnerX1": 39.0,
+    "InnerX2": 60.0,
+    "InnerX3": 81.0,
+    "InnerX4": 103.0
+  },
+  "socket_centres_from_io": [
+    185.7,
+    205.7
+  ],
+  "plug_width_assumed": 18.5,
+  "card": {
+    "bounds": [
+      -4.0,
+      1.0,
+      43.5,
+      126.0,
+      51.0,
+      355.5
+    ],
+    "solids": 589,
+    "sum_volume": 438357.3179
+  },
+  "assembly_card": {
+    "bounds": [
+      -4.0,
+      1.0,
+      43.5,
+      126.0,
+      51.0,
+      355.5
+    ],
+    "solids": 589,
+    "sum_volume": 438357.3179
+  },
+  "step": {
+    "bounds": [
+      -4.0,
+      1.0,
+      43.5,
+      126.0,
+      51.0,
+      355.5
+    ],
+    "solids": 589,
+    "sum_volume": 438357.31791
+  },
+  "adapters": [
+    [
+      -12.0,
+      32.4,
+      219.95,
+      55.0,
+      65.5,
+      238.45
+    ],
+    [
+      -12.0,
+      32.4,
+      239.95,
+      55.0,
+      65.5,
+      258.45
+    ]
+  ],
+  "gpu_components": {
+    "object_pairs": 1540,
+    "overlaps": []
+  },
+  "adjacent_adapters": {
+    "object_pairs": 1,
+    "overlaps": []
+  },
+  "adapter_case": {
+    "object_pairs": 36,
+    "overlaps": []
+  },
+  "adapter_gpu": {
+    "object_pairs": 112,
+    "overlaps": []
+  },
+  "gpu_case": {
+    "object_pairs": 1008,
+    "overlaps": []
+  },
+  "probe_diameter": 3,
+  "gauge_vs_plate": [
+    {
+      "gauge": 1,
+      "plate": "Frame02",
+      "x": 39.0,
+      "y": 34.0,
+      "overlap": 0.0,
+      "clear": true
+    },
+    {
+      "gauge": 2,
+      "plate": "Frame02",
+      "x": 60.0,
+      "y": 34.0,
+      "overlap": 0.0,
+      "clear": true
+    },
+    {
+      "gauge": 3,
+      "plate": "Frame02",
+      "x": 81.0,
+      "y": 34.0,
+      "overlap": 0.0,
+      "clear": true
+    },
+    {
+      "gauge": 4,
+      "plate": "Frame02",
+      "x": 103.0,
+      "y": 34.0,
+      "overlap": 0.0,
+      "clear": true
+    },
+    {
+      "gauge": 5,
+      "plate": "Frame02",
+      "x": 39.0,
+      "y": 15.4,
+      "overlap": 0.0,
+      "clear": true
+    },
+    {
+      "gauge": 6,
+      "plate": "Frame02",
+      "x": 81.0,
+      "y": 15.4,
+      "overlap": 0.0,
+      "clear": true
+    },
+    {
+      "gauge": 7,
+      "plate": "Frame16",
+      "x": 47.7,
+      "y": 40.5,
+      "overlap": 0.0,
+      "clear": true
+    },
+    {
+      "gauge": 8,
+      "plate": "Frame16",
+      "x": 76.2,
+      "y": 40.5,
+      "overlap": 0.0,
+      "clear": true
+    },
+    {
+      "gauge": 9,
+      "plate": "Frame16",
+      "x": 104.7,
+      "y": 40.5,
+      "overlap": 0.0,
+      "clear": true
+    }
+  ],
+  "video_vs_plate": [
+    {
+      "name": "DisplayPort  ·  01",
+      "volume": 0.0
+    },
+    {
+      "name": "DisplayPort  ·  02",
+      "volume": 0.0
+    },
+    {
+      "name": "DisplayPort  ·  03",
+      "volume": 0.0
+    },
+    {
+      "name": "HDMI  ·  04",
+      "volume": 0.0
+    }
+  ],
+  "margins": {
+    "TailClearance": 1.5,
+    "TailToSlot": 0.0,
+    "OuterAToSlot": 0.0,
+    "OuterBToSlot": 0.0,
+    "NearMargin": 25.0,
+    "FarMargin": 12.55,
+    "PlugGap": 1.5
+  },
+  "edit_test": "PASS in both FCStd files; changes discarded"
+}

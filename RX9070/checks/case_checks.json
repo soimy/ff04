@@ -1,0 +1,34 @@
+{
+  "compatible": {
+    "failed_3mm_pins": [],
+    "adapter_collisions_mm3": []
+  },
+  "preserved": [
+    "ITX hole R1.8 at X20.15 Z197.10 and surrounding material to R4.49",
+    "key and mortise at X4 Y67",
+    "seam screw X7 Y77 ring to R2.99"
+  ],
+  "fit_mm": {
+    "StartZ": 194.95,
+    "EndZ": 271.0,
+    "Span": 76.05,
+    "SeamY": 66.5,
+    "ReturnY": 73.0,
+    "XTNear": 165.7,
+    "FirstSocket": 185.7,
+    "SecondSocket": 205.7,
+    "Pitch": 20.0,
+    "Outboard": 8.0,
+    "RearOverhang": 14.5,
+    "PlugWidth": 18.5,
+    "TabX": 15.65,
+    "TabZ": 201.6,
+    "CaseWidth": 204.0,
+    "CaseDepth": 150.0,
+    "CaseHeight": 369.0
+  },
+  "straight_XT_envelope_overlap_mm3": 389.565,
+  "step_parts": 18,
+  "step_volume_error_mm3": 0.00137,
+  "edit_test": "PASS, changed XTNear and Outboard in memory only"
+}

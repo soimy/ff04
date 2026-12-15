@@ -1,0 +1,371 @@
+{
+  "units": "mm",
+  "parts": [
+    {
+      "id": "01_Base",
+      "print_size": [
+        204.0,
+        150.0,
+        44.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 349841.748,
+      "triangles": 22522,
+      "file": "01_Main/01_Base.stl"
+    },
+    {
+      "id": "02_GPU_IO",
+      "print_size": [
+        179.8,
+        41.8,
+        15.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 28103.085,
+      "triangles": 8296,
+      "file": "01_Main/02_GPU_IO.stl"
+    },
+    {
+      "id": "03_Board",
+      "print_size": [
+        179.6,
+        71.798,
+        5.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 25282.901,
+      "triangles": 5204,
+      "file": "01_Main/03_Board.stl"
+    },
+    {
+      "id": "04_Lower_spine",
+      "print_size": [
+        199.203,
+        191.642,
+        26.091
+      ],
+      "mesh_tolerance": 0,
+      "volume": 180020.165,
+      "triangles": 6092,
+      "file": "01_Main/04_Lower_spine.stl"
+    },
+    {
+      "id": "05_Upper_spine",
+      "print_size": [
+        185.614,
+        163.546,
+        18.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 129189.358,
+      "triangles": 6816,
+      "file": "01_Main/05_Upper_spine.stl"
+    },
+    {
+      "id": "06_PSU_floor",
+      "print_size": [
+        191.6,
+        87.6,
+        13.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 49735.446,
+      "triangles": 4802,
+      "file": "01_Main/06_PSU_floor.stl"
+    },
+    {
+      "id": "07_PSU_cap",
+      "print_size": [
+        190.0,
+        80.9,
+        12.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 37114.916,
+      "triangles": 3134,
+      "file": "01_Main/07_PSU_cap.stl"
+    },
+    {
+      "id": "08_Lower_V6",
+      "print_size": [
+        220.66,
+        218.672,
+        170.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 419090.247,
+      "triangles": 54984,
+      "file": "01_Main/08_Lower_V6.stl"
+    },
+    {
+      "id": "09_Upper_screen",
+      "print_size": [
+        220.91,
+        217.182,
+        139.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 390184.575,
+      "triangles": 18004,
+      "file": "01_Main/09_Upper_screen.stl"
+    },
+    {
+      "id": "10_IO_A",
+      "print_size": [
+        118.1,
+        30.98,
+        16.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 11837.393,
+      "triangles": 3178,
+      "file": "01_Main/10_IO_A.stl"
+    },
+    {
+      "id": "11_IO_B",
+      "print_size": [
+        118.1,
+        30.98,
+        16.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 12244.252,
+      "triangles": 4248,
+      "file": "01_Main/11_IO_B.stl"
+    },
+    {
+      "id": "12_Shield",
+      "print_size": [
+        164.0,
+        15.0,
+        12.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 11533.982,
+      "triangles": 898,
+      "file": "01_Main/12_Shield.stl"
+    },
+    {
+      "id": "13_Plug",
+      "print_size": [
+        76.044,
+        52.556,
+        10.35
+      ],
+      "mesh_tolerance": 0,
+      "volume": 7314.999,
+      "triangles": 460,
+      "file": "01_Main/13_Plug.stl"
+    },
+    {
+      "id": "A1_Lower_V2",
+      "print_size": [
+        221.351,
+        206.911,
+        170.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 397122.697,
+      "triangles": 55120,
+      "file": "02_Options/A1_Lower_V2.stl"
+    },
+    {
+      "id": "A2_Upper_plain",
+      "print_size": [
+        221.278,
+        205.638,
+        139.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 411443.992,
+      "triangles": 18250,
+      "file": "02_Options/A2_Upper_plain.stl"
+    },
+    {
+      "id": "14_Guide_screen",
+      "print_size": [
+        237.64,
+        221.493,
+        40.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 61407.222,
+      "triangles": 4026,
+      "file": "01_Main/14_Guide_screen.stl"
+    },
+    {
+      "id": "A3_Guide_plain",
+      "print_size": [
+        220.465,
+        240.063,
+        40.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 63951.309,
+      "triangles": 2830,
+      "file": "02_Options/A3_Guide_plain.stl"
+    },
+    {
+      "id": "15_Lift",
+      "print_size": [
+        204.0,
+        150.0,
+        9.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 64859.401,
+      "triangles": 4452,
+      "file": "01_Main/15_Lift.stl"
+    },
+    {
+      "id": "16_Top_frame",
+      "print_size": [
+        228.088,
+        241.349,
+        12.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 130285.03,
+      "triangles": 16230,
+      "file": "01_Main/16_Top_frame.stl"
+    },
+    {
+      "id": "17_Lid_vent",
+      "print_size": [
+        131.0,
+        185.0,
+        4.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 66947.193,
+      "triangles": 4412,
+      "file": "01_Main/17_Lid_vent.stl"
+    },
+    {
+      "id": "18_Mesh_frame",
+      "print_size": [
+        49.0,
+        176.0,
+        1.5
+      ],
+      "mesh_tolerance": 0,
+      "volume": 2977.286,
+      "triangles": 2552,
+      "file": "01_Main/18_Mesh_frame.stl"
+    },
+    {
+      "id": "A4_Lid_solid",
+      "print_size": [
+        131.0,
+        185.0,
+        4.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 92856.935,
+      "triangles": 1708,
+      "file": "02_Options/A4_Lid_solid.stl"
+    },
+    {
+      "id": "T1_Power_gauge",
+      "print_size": [
+        235.5,
+        29.0,
+        12.0
+      ],
+      "mesh_tolerance": 0,
+      "volume": 5139.12,
+      "triangles": 96,
+      "file": "00_Test/T1_Power_gauge.stl"
+    },
+    {
+      "id": "T2_IO_gauge",
+      "print_size": [
+        93.5,
+        41.8,
+        1.6
+      ],
+      "mesh_tolerance": 0,
+      "volume": 5094.349,
+      "triangles": 3132,
+      "file": "00_Test/T2_IO_gauge.stl"
+    },
+    {
+      "id": "T3_Tail_gauge",
+      "print_size": [
+        90.0,
+        20.0,
+        1.6
+      ],
+      "mesh_tolerance": 0,
+      "volume": 2675.661,
+      "triangles": 1320,
+      "file": "00_Test/T3_Tail_gauge.stl"
+    }
+  ],
+  "intersections_mm3": {
+    "screen_vent_posed": [],
+    "screen_vent_roundtrip": [
+      [
+        "09_Upper_screen",
+        "14_Guide_screen",
+        0.000155,
+        [
+          144.0,
+          10.0,
+          209.0,
+          153.0,
+          10.0,
+          237.25
+        ]
+      ]
+    ],
+    "screen_solid_posed": [],
+    "screen_solid_roundtrip": [
+      [
+        "09_Upper_screen",
+        "14_Guide_screen",
+        0.000155,
+        [
+          144.0,
+          10.0,
+          209.0,
+          153.0,
+          10.0,
+          237.25
+        ]
+      ]
+    ],
+    "plain_vent_posed": [],
+    "plain_vent_roundtrip": [
+      [
+        "A2_Upper_plain",
+        "A3_Guide_plain",
+        0.000945,
+        [
+          144.0,
+          10.0,
+          209.0,
+          153.0,
+          10.0,
+          325.0
+        ]
+      ]
+    ],
+    "plain_solid_posed": [],
+    "plain_solid_roundtrip": [
+      [
+        "A2_Upper_plain",
+        "A3_Guide_plain",
+        0.000945,
+        [
+          144.0,
+          10.0,
+          209.0,
+          153.0,
+          10.0,
+          325.0
+        ]
+      ]
+    ]
+  }
+}

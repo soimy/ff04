@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<title>FF04  |  PRIME RX 9070 实卡测量单</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",sans-serif;font-size:9.4pt;line-height:1.5;color:#142b3b;background:#dbe4e9;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{background:white;width:210mm;height:296.8mm;position:relative;break-after:page;padding:11mm 13mm 9mm;margin:7mm auto}
+.sheet:last-of-type{break-after:auto}
+header,footer,.sub{display:flex;justify-content:space-between;align-items:center}
+header{letter-spacing:.75pt;font:600 9pt "Helvetica Neue",sans-serif;color:#13716c;border-bottom:.5mm solid #102e40;padding-bottom:2.6mm}
+h1{font-size:20pt;line-height:1.2;margin:4mm 0 2.1mm;letter-spacing:.3pt}
+h2{font-size:12pt;line-height:1.25;margin:0}
+.sub{margin:4mm 0 2mm;align-items:baseline}
+.sub span,footer{font-size:8.4pt;color:#506778}
+.sub b{color:#11796d;padding-right:2.2mm}
+p{margin:1mm 0}
+em{color:#ac460b;font-style:normal;font-weight:650}
+b{font-weight:650}
+.note{color:#245057;background:#edf6f5;border-left:1mm solid #198579;padding:2.4mm 3mm;margin-top:2.5mm;font-size:9pt}
+strong{color:#086b65}
+table{width:100%;border-collapse:collapse;font-size:9.1pt;font-variant-numeric:tabular-nums;line-height:1.38}
+td,th{text-align:left;padding:1.6mm 1.8mm;border-bottom:.25mm solid #d2dfe4;vertical-align:middle}
+th{background:#edf2f6;color:#42596b;font-size:8.4pt;font-weight:600}
+td:first-child{font-weight:600}
+td:nth-last-child(2){font-weight:600;color:#8c410e;white-space:nowrap}
+td:last-child{width:24mm;border-bottom:.3mm solid #7e95a2}
+code{font-size:8.5pt;font-family:Menlo,monospace}
+svg{width:100%;display:block;background:#142937;overflow:hidden}
+svg text{font-size:22px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:white;font-family:"Helvetica Neue","PingFang SC",sans-serif}
+figcaption{font-size:8.3pt;line-height:1.38;color:#445e70;margin:1.5mm 0 2mm}
+footer{position:absolute;bottom:8mm;left:13mm;right:13mm;border-top:.25mm solid #b4c6ce;padding-top:2mm}
+h1{font-size:18pt;margin:3mm 0 1.8mm}
+.sheet{padding-top:9mm}
+td,th{padding:1.15mm 1.6mm}
+.sub{margin:3mm 0 1.5mm}
+figcaption{margin:1.2mm 0 1.6mm}
+.note{padding:1.7mm 2.6mm;margin-top:2mm}
+#io,#tail{width:83%;margin:auto}
+#power{width:96%;margin:auto}
+@media print{.sheet{margin:0}}
+</style>
+<section class="sheet">
+<header><span>FF04  /  PRIME RX 9070 OC</span><span>安装复核　·　单位 mm　　　 01 / 02</span></header>
+<h1>两端固定孔怎么量</h1>
+<p><strong>W</strong> 是供电侧外罩的最外平面，<strong>B</strong> 是金属背板的外平面。将直尺贴平延长基准，垂直量到橙色十字中心。<br>孔心难找时，分别量同一孔的近边和远边，取平均值。<em>先量外排 E1、E2 和尾孔排 T。</em></p>
+<div class="sub"><h2><b>01</b>视频接口端　·　外排 2 孔，内排 4 孔</h2><span>IMG_1425　供电侧在左</span></div>
+<svg id="io" viewBox="0 0 1080 412"></svg>
+<figcaption>十字标出原厂螺钉中心。W 和 B 取自显卡本体，避开挡板折边和螺钉头。白点为视频口中心。</figcaption>
+<table>
+<tr><th>实卡测量点</th><th>换算到 FreeCAD 的 RX 参数</th><th>估读</th><th>实测</th></tr>
+<tr><td>W → E1，沿卡宽</td><td><code>OutsideA</code> = 读数 − 4</td><td>43</td><td></td></tr>
+<tr><td>W → E2，沿卡宽</td><td><code>OutsideB</code> = 读数 − 4</td><td>85</td><td></td></tr>
+<tr><td>B → E 排，沿卡厚</td><td><code>OutsideY</code> = 51 − 读数</td><td>35.6</td><td></td></tr>
+<tr><td>B → I 排，沿卡厚</td><td><code>InnerY</code> = 51 − 读数</td><td>16.9</td><td></td></tr>
+<tr><td>W → I1 至 I4，逐个量</td><td><code>InnerX1…4</code> = 各读数 − 4</td><td>43 / 64 / 85 / 107</td><td></td></tr>
+<tr><td>B → 视频口中心白点</td><td><code>PortY</code> = 51 − 读数</td><td>8.9</td><td></td></tr>
+</table>
+<div class="sub"><h2><b>02</b>卡尾　·　三孔与顶框长孔</h2><span>IMG_1428　此图背板在上</span></div>
+<svg id="tail" viewBox="0 0 1080 391"></svg>
+<figcaption>沿厚度量 B 到三孔中心，确认是否共线。再量 T1 到 T3 的总中心距并除以 2，同时比较两段孔距是否相等。</figcaption>
+<table>
+<tr><th>实卡测量点</th><th>换算到 RX 参数</th><th>估读</th><th>实测</th></tr>
+<tr><td>B → T 排，沿卡厚</td><td><code>TopRowY</code> = 51 − 读数</td><td>10.5</td><td></td></tr>
+<tr><td>W → T1，沿卡宽</td><td><code>TailX</code> = 读数 − 4</td><td>51.5</td><td></td></tr>
+<tr><td>T1 → T3，中心距</td><td><code>TailPitch</code> = 读数 ÷ 2</td><td>57</td><td></td></tr>
+</table>
+<div class="note">FF04 默认基准为 W 在 X = −4，B 在 Y = 51。照片有透视，表中均为模型估值。孔位尽量读到 0.1 mm。若两端的孔口承压面有台阶，另记台阶深度。螺纹规格和有效深度需单独确认。</div>
+<footer><span>ASUS  /  PRIME-RX9070-O16G　　实卡测量单</span><span>照片仅用于识别点位　·　请勿按图量取尺寸</span></footer>
+</section>
+<section class="sheet">
+<header><span>FF04  /  PRIME RX 9070 OC</span><span>安装复核　·　单位 mm　　　 02 / 02</span></header>
+<h1>卡长、供电与转接线位置</h1>
+<p><strong>A</strong> 是原厂金属挡板贴显卡的内侧平面。固定直角尺，以 A 为零，平行于卡的长边读数。不要从突出的视频口、螺钉头或折耳起量。若从挡板外侧量，减去挡板厚度再记录。</p>
+<div class="sub"><h2><b>03</b>供电侧　·　从同一平面量三次</h2><span>IMG_1429　接口端在右</span></div>
+<svg id="power" viewBox="0 10 1080 299"></svg>
+<figcaption>P1 靠视频口，P2 靠卡尾。以每个 8-pin 塑料座的两侧外壁取中点。L 取卡尾最远处，包括高出的固定柱。</figcaption>
+<table>
+<tr><th>实卡测量点</th><th>直接填入 RX 参数</th><th>估读</th><th>实测</th></tr>
+<tr><td>A → P1，近端插座中心</td><td><code>FirstSocket</code></td><td>185</td><td></td></tr>
+<tr><td>A → P2，远端插座中心</td><td><code>SecondSocket</code></td><td>204.5</td><td></td></tr>
+<tr><td>A → L，卡尾最远点</td><td><code>CardLength</code></td><td>312</td><td></td></tr>
+</table>
+<div class="sub"><h2><b>04</b>插座与回折接头　·　沿厚度和宽度分开量</h2><span>左为局部实拍　右为截面示意</span></div>
+<svg id="socket" viewBox="0 0 1080 223"></svg>
+<figcaption>H 从背板外平面量到上下两排端子正中。D 从跨在外罩最外沿的直尺量到塑料插座口，向卡内为正。</figcaption>
+<table>
+<tr><th>实卡测量点</th><th>换算到 RX 参数</th><th>估读</th><th>实测</th></tr>
+<tr><td>H　B → 端子中心线</td><td><code>SocketY</code> = 51 − H</td><td>10.6</td><td></td></tr>
+<tr><td>D　W → 插座口</td><td><code>SocketX</code> = D − 4</td><td>2</td><td></td></tr>
+</table>
+<div class="note"><b>若使用 180° 回折接头</b>　量沿卡长的最大宽度、超出 W 的距离，以及卡扣与 PCB 板边的间隙。</div>
+<div class="sub"><h2><b>05</b>PCIe 金手指　·　核对延长线插槽</h2><span>IMG_1431　接口端在左</span></div>
+<svg id="pcie" viewBox="0 5 1080 164"></svg>
+<figcaption>F 为最靠近挡板的第一段金手指板边。沿长边从 A 量到 F，避开板边倒角和定位缺口。</figcaption>
+<table><tr><td>A → F，第一段起点</td><td><code>PcieStart</code> 直接填入</td><td>46</td><td></td></tr></table>
+<div class="note">另量 W 至金手指最外沿、B 至风扇罩正面，核对标称 130 × 50。可直接回传原始读数。</div>
+<footer><span>ASUS  /  PRIME-RX9070-O16G　　实卡测量单</span><span>核对使用 FF04 Adaptive 默认机箱　·　拆下原厂挡板</span></footer>
+</section>
+<script>
+// Limit embedded photo backgrounds to the visible diagram and retain vector annotations.
+const images={};
+const direct=location.protocol=="file:";
+async function makePages(){
+for(const id of [25,28,29,31]){
+ if(direct) break;
+ const im=new Image();
+ im.src='photos/IMG_14'+id+'.jpeg';
+ await new Promise(resolve=>{im.onload=resolve});
+ images[id]=im;
+}
+const teal='#38ecd4',orange='#ffaf49', white='#ffffff',ink='#102a3b';
+function line(x,y,u,v,c=teal,dash='',w=2.5){
+ return '<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" fill="none"/>';
+}
+function tag(x,y,t,c=orange,w=54,h=32){
+ return '<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="5" fill="'+ink+'" stroke="'+c+'" stroke-width="1.5"/><text x="'+x+'" y="'+(y+1)+'" style="fill:'+c+'">'+t+'</text>';
+}
+function target(x,y,t,dx,dy,r=14){
+ return line(x,y,x+dx,y+dy,orange,'',1.7)+'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="'+orange+'" stroke-width="3"/>'+line(x-r*.65,y,x+r*.65,y,white,'',1.6)+line(x,y-r*.65,x,y+r*.65,white,'',1.6)+tag(x+dx,y+dy,t);
+}
+function dim(x,y,u,v,c=orange){
+ let a=Math.atan2(v-y,u-x)*180/Math.PI;
+ function arrow(x,y,r){return '<path transform="translate('+x+' '+y+') rotate('+r+')" d="M0 0 L12 -5 L12 5Z" fill="'+c+'"/>'}
+ return line(x,y,u,v,c,'',2.4)+arrow(x,y,a)+arrow(u,v,a+180);
+}
+function photo(n,x0,y0,k,portrait=false){
+ if(direct){
+   const inner=portrait?'width="3024" height="4032" transform="matrix(0 -1 1 0 0 3024)"':'width="4032" height="3024"';
+   return '<g transform="scale('+k+') translate('+(-x0)+' '+(-y0)+')"><image '+inner+' href="photos/IMG_14'+n+'.jpeg" preserveAspectRatio="none"/></g>';
+ }
+ const w=x0===1210?540:1080;
+ const h=n===25?412:n===28?410:x0===1210?223:n===29?330:210;
+ const canvas=document.createElement('canvas');
+ canvas.width=w*2;
+ canvas.height=h*2;
+ const ctx=canvas.getContext('2d');
+ ctx.scale(k*2,k*2);
+ ctx.translate(-x0,-y0);
+ if(portrait){ctx.translate(0,3024);ctx.rotate(-Math.PI/2)}
+ ctx.drawImage(images[n],0,0);
+ return '<image x="0" y="0" width="'+w+'" height="'+h+'" href="'+canvas.toDataURL('image/jpeg',.94)+'"/>';
+}
+function put(k,s){document.getElementById(k).innerHTML=s}
+{
+ let x=u=>(u-1430)*.61,y=v=>(v-1112)*.61,w=x(1636),b=y(1690),e=y(1344),i=y(1526);
+ let s=photo(25,1430,1112,.61,true)+line(w,22,w,386)+tag(w,31,'W',teal)+line(47,b,1035,b)+tag(1007,b,'B',teal);
+ s+=line(w,e,795,e,orange,'7 6',1.7)+line(w,i,810,i,orange,'7 6',1.7);
+ for(let [j,u] of [2060,2267,2471,2687].entries()){
+    s+=target(x(u),i,'I'+(j+1),33,-42,16);
+    s+='<circle cx="'+x(u)+'" cy="'+y(1603)+'" r="5" fill="white" stroke="'+ink+'" stroke-width="2"/>';
+ }
+ s+=target(x(2060),e,'E1',37,-44,17)+target(x(2471),e,'E2',37,-44,17);
+ s+=dim(w,e,x(2060)-18,e)+dim(179,b,179,e)+dim(268,b,268,i);
+ put('io',s);
+}
+{
+ let x=u=>(u-1430)*.55,y=v=>(v-1060)*.55;
+ let s=photo(28,1430,1060,.55,true);
+ s+=line(36,14,1043,33)+tag(142,28,'B',teal)+line(84,10,90,389)+tag(87,292,'W',teal);
+ s+=line(86,101,1005,118,orange,'6 6',1.8);
+ for(let [j,u] of [2308,2705,3104].entries())s+=target(x(u),y(1251+7*j),'T'+(j+1),34,55,18);
+ s+=dim(85,101,x(2308)-18,105)+dim(307,19,307,105)+dim(x(2308),213,x(3104),221);
+ s+=line(x(2308),125,x(2308),233,orange,'5 5',1.5)+line(x(3104),133,x(3104),241,orange,'5 5',1.5);
+ put('tail',s);
+}
+{
+ // IMG_1429. Coordinates measured in a 2000-pixel-wide reference view.
+ let x=u=>(u+130-102)*.59,y=v=>(v+570-457)*.59;
+ let a=x(1660),l=x(32),m=y(265),p=x(694),q=x(592);
+ let s=photo(29,102*2.016,457*2.016,.59/2.016);
+ s+=line(a,15,a,310)+line(l,15,l,310)+dim(l,36,a,36)+tag(a,101,'A',teal)+tag(l,63,'L',teal);
+ s+=line(p,69,p,280,orange,'6 5')+line(q,36,q,280,orange,'6 5')+dim(p,77,a,77)+dim(q,292,a,292);
+ s+=target(p,m,'P1',50,-52,12)+target(q,m,'P2',-50,-52,12);
+ put('power',s);
+}
+{
+ let s='<svg x="0" y="0" width="540" height="223" viewBox="0 0 540 223">'+photo(29,1210,1558,.79);
+ let m=(835*2.016-1558)*.79,b=(893*2.016-1558)*.79;
+ s+=line(10,b,524,b)+tag(45,b,'B',teal)+line(15,m,516,m,orange,'7 5')+dim(416,m,416,b)+tag(462,(m+b)/2,'H');
+ s+='</svg><rect x="540" width="540" height="223" fill="#e7eff3"/>';
+ s+='<g transform="scale(1 .805)"><path fill="#9eacb8" d="M625 24H1045V65H665V79H625Z"/><path fill="#576a79" d="M681 202H1045V214H681Z"/><path fill="#314454" d="M625 247H1045V260H625Z"/><path fill="#263746" d="M735 113H940V202H735Z"/>';
+ s+=line(625,16,625,265,'#007769')+tag(625,97,'W','#a6fff2')+line(590,260,1050,260,'#007769')+tag(1027,260,'B','#a6fff2');
+ s+=line(735,71,735,204,'#c25a10','5 4')+dim(625,159,735,159,'#bc5007')+tag(680,133,'D');
+ s+=line(723,157,1014,157,'#de7718','6 6')+dim(975,157,975,260,'#bc5007')+tag(1016,201,'H');
+ s+='<text x="826" y="46">风扇罩</text><text x="834" y="136">8-pin</text><text x="835" y="181" style="font-size:19px">插座口在左</text><text x="849" y="230" style="fill:#233e53;font-size:18px">PCB</text></g>';
+ put('socket',s);
+}
+{
+ let a=(239-155)*.47,f=(740-155)*.47;
+ let s=photo(31,155,1438,.47);
+ s+=line(a,12,a,202)+tag(a,31,'A',teal)+dim(a,77,f,77)+line(f,65,f,181,orange,'5 4')+target(f,145,'F',44,-35,11);
+ put('pcie',s);
+}
+await Promise.all([...document.querySelectorAll('svg image')].map(im=>im.decode()));
+}
+makePages();
+</script>
+</html>

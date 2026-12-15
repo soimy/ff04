@@ -1,0 +1,45 @@
+# Private originals and local exports
+/.local/
+/original/*
+!/original/README.md
+!/original/inventory.json
+*.local
+.env
+.env.*
+!.env.example
+
+# FreeCAD backups and temporary interchanges
+*.FCStd[0-9]*
+*.FCStd.bak
+*.FCStd.lock
+*.FCBak
+*.FCStd.*
+*.brep
+*.tmp
+*.log
+*.swp
+*~
+
+# Scratch builds and tool environments
+/tmp/
+/build/
+/dist/
+**/meshes/
+**/release/
+**/profile/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# OS and editor metadata
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
