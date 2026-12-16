@@ -141,49 +141,120 @@ def controls():
         rx.setExpression(key,formula)
         rx.setEditorMode(key,1)
 
+# IMG_1438 / IMG_1439: shallow moulded ribs with a continuous wall behind them.
+# Measured seats and hole centres are independent of these cosmetic estimates.
+BEVEL=1.8
+END_WALL=2.6
+RELIEF=1.2
+RIB_Y=[7.5+4.25*i for i in range(10)]
+RIB_HEIGHT=1.55
+
+def rolled(inset):
+    # All offsets share the centre (10, 15.2), including the recessed end faces.
+    blank=box(-4+inset,1.2+inset,3.2,116.5-inset,47.9-inset,308.8)
+    return fil(blank,14-inset,Z,lambda p:p.x<1 and p.y<6)
+
+def tail_outline(inset):
+    # The ribs follow the R13 return onto the PCIe edge, tangent at Z=299.
+    blank=box(-5,0,0,117.5-inset,52,312-inset)
+    return fil(blank,13-inset,Y,lambda p:p.x>108 and p.z>308)
+
+def end_panel(g,key,label,blank,recess,axes,radius,end_z):
+    # Leave a continuous web between the raised ribs. Soften their exposed edges.
+    z=blank.BoundBox.ZMin-1
+    ribs=[box(-5,h,z,119,RIB_HEIGHT,15) for h in RIB_Y]
+    wall=blank.cut(recess.cut(ribs)).removeSplitter()
+    lips=[e for e in wall.Edges if e.BoundBox.XLength>2 and e.BoundBox.ZLength<1e-6
+          and abs(e.CenterOfMass.z-end_z)<1e-6
+          and any(abs(e.CenterOfMass.y-h)<1e-6 for y in RIB_Y for h in (y,y+RIB_HEIGHT))]
+    base=g.newObject('Part::Feature',key+'Blank')
+    base.Label=label+'  ·  未开孔'
+    base.Shape=wall.makeChamfer(.18,lips)
+    paint(base,black)
+    base.Visibility=False
+    # Keep the recesses registered to the editable boss axes in both documents.
+    bores=[]
+    for x,y in axes:
+        hole=g.newObject('Part::Cylinder','BossBore')
+        hole.Label='安装柱让位  ·  '+x
+        hole.Radius=radius
+        hole.Height=15
+        hole.Placement=A.Placement(V(0,0,z),A.Rotation())
+        hole.setExpression('Placement.Base.x',x)
+        hole.setExpression('Placement.Base.y',y)
+        hole.Visibility=False
+        bores.append(hole)
+    tool=g.newObject('Part::Compound',key+'Bores')
+    tool.Label=label+'  ·  安装柱让位'
+    tool.Links=bores
+    tool.Visibility=False
+    ob=g.newObject('Part::Cut',key)
+    ob.Label=label
+    ob.Base=base
+    ob.Tool=tool
+    ob.setExpression('Placement.Base.z',body)
+    paint(ob,black)
+    physical.append(ob)
+
+def end_panels(g,inside):
+    # Keep the short return beyond the HDMI jack. The stepped bay below
+    # the fourth rib exposes only the heatpipes, inner posts and video ports.
+    field=rolled(4.6)
+    io=inside.common(box(-4,0,3.2,117,45.5,END_WALL))
+    bay=panel([(28.5,21.8),(104.5,21.8),(104.5,30.5),(114,30.5),
+               (114,47),(28.5,47)],2,5,Z)
+    recess=field.common(box(-4,0,3.2,117,46,RELIEF))
+    pads=[cyl(RX[x],RX['OutsideY'],2,3.85,5) for x in ('OutsideA','OutsideB')]
+    end_panel(g,'PortGrille','I/O 端  ·  折形封板与横筋',io.cut(bay),recess.cut(pads),
+              mounts[4:],3,3.2)
+
+    tail=inside.common(tail_outline(0)).cut(tail_outline(END_WALL))
+    tail=tail.common(box(-4,0,299,117,50,13))
+    recess=field.cut(tail_outline(RELIEF)).common(box(-4,0,299,117,46.8,13))
+    # Raised strip joins the three mounting pads across the rounded end.
+    y=RX['TopRowY']
+    xs=[RX['TailX']+i*RX['TailPitch'] for i in range(3)]
+    rail=box(xs[0],y-2.9,307,xs[-1]-xs[0],5.8,5)
+    pads=[rail]+[cyl(x,y,307,3.95,5) for x in xs]
+    end_panel(g,'TailGrille','卡尾  ·  封板与三孔加强筋',tail.fuse(pads),recess.cut(pads),
+              [(x,'RX.TopRowY') for x in tails],3.55,312)
+
 def cover(g):
-    # Constant rolled edge and recessed fan frame, with a rounded lower tail corner.
-    outer=fil(box(-4,1.2,3.2,116.5,21.1,308.8),14,Z,lambda p:p.x<0 and p.y<3)
-    inner=fil(box(-1.6,3.6,5.6,111.7,23,304),11.6,Z,lambda p:p.x<0 and p.y<6)
-    boundary=fil(box(-10,0,3.2,122.5,53,308.8),13,Y,lambda p:p.x>110 and p.z>310)
-    frame=outer.common(boundary).cut(inner)
+    outer=fil(rolled(0),13,Y,lambda p:p.x>110 and p.z>310)
+    # Chamfer the solid first. OCCT follows the tangent edges around both
+    # rolls, leaving conical transitions instead of a rectangular notch.
+    ends=[e for e in outer.Edges if abs(e.CenterOfMass.y-1.2)<1e-6
+          and e.BoundBox.ZLength<1e-6]
+    outer=outer.makeChamfer(BEVEL,ends)
+    front=next(f for f in outer.Faces if abs(f.CenterOfMass.y-1.2)<1e-6)
+    inside=rolled(2.4)
+    skin=outer.cut(inside)
+    frame=skin.common(box(-5,0,0,118,22.3,313))
     openings=[cyl(56,-1,z,47.6,26,Y) for z in fans]
-    frame=cut(frame,*openings,box(109,5,2,6,19,312),box(-2,5,2,111,19,3.6),
-              box(-1.6,5,309.6,111,19,3))
-    frame=cut(frame,plate(98,0,10.5,1.9,6,5.8,.88),
+    frame=cut(frame,*openings,plate(98,0,10.5,1.9,6,5.8,.88),
               plate(94.5,0,10.5,1.9,6,5.8,.88),plate(101.5,0,10.5,1.9,6,5.8,.88))
-    add(g,'FanCover','风扇罩  ·  卷边 R14 / 3 × Ø95.2',frame,shell)
-    # Front hairlines sit on the first 0.2 mm of the cover.
+    add(g,'FanCover','风扇罩  ·  卷边 R14 / 端部倒角 / 3 × Ø95.2',frame,shell)
+    # Clip the painted lines to the flat face so none overhang the bevel.
     lines=[box(12,1,102.3,82,.2,1.05),box(12,1,201.45,100.5,.2,1.05),
            box(11,1,3.2,1.15,.2,308.8),box(94,1,90,1,.2,222),
            box(102,1,81,10.5,.2,1)]
     elbow=ring(102,1,90,9,8,.2).common(box(92,0,80,10,2,10))
     lines.append(elbow)
-    pin=lines[0].fuse(lines[1:]).common(boundary).cut(openings).removeSplitter()
+    pin=lines[0].fuse(lines[1:]).common(front.extrude(-Y*.2)).cut(openings).removeSplitter()
     add(g,'Trim','正面银色分隔线',pin,accent)
     # Side pillars and the thin comb on the PCIe edge.
-    supports=[box(-4,22.3,z,2.4,h,w) for z,w,h in [(3.2,21,23.2),(139,15,23.2),(289.5,22.5,26.8)]]
+    supports=[skin.common(box(-4,22.3,z,2.4,h,w)) for z,w,h in [(3.2,21,23.2),(139,15,23.2),(289.5,22.5,26.8)]]
     supports[-1]=cut(supports[-1],*[cyl(-5,y,z,1.15,6,X) for y in [29.5,35] for z in [294,299,304]])
     add(g,'SideSupports','供电侧  ·  两段排风窗 / 中柱',bundle(supports),shell)
-    ribs=[box(110.1,y,4,2.4,1.45,294.9) for y in (6.25,10.5,14.75,19,23.25)]
-    ribs.extend(box(110.1,5,z,2.4,19.7,w) for z,w in [(3.2,10),(151,15),(283,15.9)])
-    ribs.extend(box(110.1,24.7,z,2.4,12 if z==3.2 else 20.9,w) for z,w in [(3.2,10),(151,15),(283,15.9)])
+    start=3.2+END_WALL
+    side=112.5-END_WALL
+    ribs=[box(side,3.6,start,END_WALL,2.2,299-start)]
+    ribs.extend(box(side,y,start,END_WALL,RIB_HEIGHT,299-start) for y in RIB_Y[:5])
+    ribs.extend(box(side,5.8,z,END_WALL-RELIEF,h-5.8,w) for z,w,h in
+                [(start,13.2-start,30.5),(151,15,45.6),(283,16,45.6)])
     add(g,'SideRibs','PCIe 侧  ·  纵向格栅',ribs[0].fuse(ribs[1:]).removeSplitter(),black)
-    # Separate end grilles leave space for the mounting rails and video jacks.
-    for end in [False,True]:
-        z=309.6 if end else 3.2
-        bars=[]
-        for y in [6.25,10.5,14.75,19,23.25,27.5,31.75,36,40.25,44.5]:
-            if not end and y>35: continue
-            if end and y in [36,40.25]: continue
-            a=10-m.sqrt(max(0,11.6**2-min(11.6,max(0,15.2-y))**2))
-            b=(99 if end else 110.1)
-            if not end and y in [14.75,31.75]: continue
-            bars.append(box(a,y,z,b-a,1.55,2.4))
-        if end:
-            bars.extend([box(98.9,6,z,2.2,29,2.4),box(101.1,25,z,9,10,2.4)])
-        grate=bars[0].fuse(bars[1:]).removeSplitter()
-        add(g,'TailGrille' if end else 'PortGrille','卡尾  ·  排气格栅' if end else 'I/O 端  ·  排气格栅',grate,black)
+    end_panels(g,inside)
+
 
 def fan_blade(sign):
     # Cambered radial sections twist and sweep toward the tip.
@@ -272,15 +343,18 @@ def legends(g):
 def cooling(g):
     # Two fin banks and open bypass. Fins are simplified in pitch, and the
     # transverse collector bars stand in for the buried part of the heatpipes.
+    # Relieve the last fin and collector where the end wall wraps around.
+    clearance=tail_outline(END_WALL)
     flakes=[]
     for start,n in [(8,62),(167,69)]:
         for k in range(n):
             z=start+k*2.02
             h=13 if z<218 else 21
-            flakes.append(box(3,19.3,z,105.5,h,.39))
+            fin=box(3,19.3,z,105.5,h,.39)
+            flakes.append(fin.common(clearance) if z>299 else fin)
     add(g,'Fins','散热鳍片  ·  两组，节距简化',bundle(flakes),alu)
     headers=[box(4,32.3,8,104,2.4,124),box(15,32.3,167,93,2.4,50),
-             box(11,40.3,218,97,2.3,88),box(25,34.7,55,77,10.9,74)]
+             box(11,40.3,218,97,2.3,88).common(clearance),box(25,34.7,55,77,10.9,74)]
     add(g,'ColdPlate','均热底座与集管  ·  简化',bundle(headers),metal)
     tubes=[]
     for x in [14,23,32,80,89,98]:
@@ -289,7 +363,16 @@ def cooling(g):
         start=wire.value(wire.FirstParameter)
         c=P.Wire([P.makeCircle(2.55,start,wire.tangent(wire.FirstParameter)[0])])
         tubes.append(P.Wire([wire.toShape()]).makePipeShell([c],True,False))
-    add(g,'Heatpipes','中段热管  ·  走向示意',bundle(tubes),metal)
+    # Two visible returns in IMG_1438. Tangent quarter bends meet the first fin.
+    for a,b in [(V(38,24.45,8),V(66,28.5,8)),(V(72,28.5,8),V(98,24.45,8))]:
+        u=(b-a).normalize()
+        r=4
+        mid=r/m.sqrt(2)
+        p,q=a+(u-Z)*r,b-(u+Z)*r
+        path=P.Wire([P.Arc(a,a+u*(r-mid)-Z*mid,p).toShape(),P.makeLine(p,q),
+                     P.Arc(q,b-u*(r-mid)-Z*mid,b).toShape()])
+        tubes.append(path.makePipeShell([P.Wire([P.makeCircle(2.5,a,-Z)])],True,False))
+    add(g,'Heatpipes','中段与接口端热管  ·  走向示意',bundle(tubes),metal)
     add(g,'EndTrim','背板尾段  ·  侧饰条',plate(-2.7,38.8,222.5,4.7,10.4,64,1.2),gun)
     add(g,'Bridge','背板尾侧支撑',box(100,42.6,221,8,6.9,70),black)
 

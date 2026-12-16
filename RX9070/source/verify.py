@@ -2,7 +2,7 @@
 import FreeCAD as A, Part
 from pathlib import Path
 from itertools import combinations, product
-import json,sys
+import json,math,sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from measurements import READINGS, RX, XT_NEAR, COMMON, PLUG_WIDTH
 xt='--xt' in sys.argv
@@ -16,7 +16,8 @@ e=A.openDocument(str(CAD/('FF04_'+model+'_Check.FCStd')))
 def parts(doc):
     doc.recompute()
     assert not [o.Name for o in doc.Objects if 'Invalid' in o.State]
-    return [o for g in doc.Card.Group for o in g.Group]
+    # Exclude the hidden blanks and cutters linked from the two finished panels.
+    return [o for g in doc.Card.Group for o in g.Group if o.Visibility]
 def bounds(s):
     b=s.BoundBox
     return [round(x,5) for x in (b.XMin,b.YMin,b.ZMin,b.XMax,b.YMax,b.ZMax)]
@@ -26,6 +27,25 @@ def inspect(s):
     return dict(bounds=bounds(s),solids=len(solids),sum_volume=round(sum(a.Volume for a in solids),5))
 def collide(a,b):
     return min(a.XMax-b.XMin,b.XMax-a.XMin,a.YMax-b.YMin,b.YMax-a.YMin,a.ZMax-b.ZMin,b.ZMax-a.ZMin)>1e-6
+
+def check_shroud(doc):
+    # Probe the web between ribs and the open bay behind the I/O hardware.
+    def inside(obj,x,y,z):
+        return obj.Shape.isInside(A.Vector(x,y,RX['SeatZ']+z),1e-6,False)
+    for panel,z in [(doc.PortGrille,5.1),(doc.TailGrille,310.1)]:
+        assert len(panel.Shape.Solids)==1
+        assert all(inside(panel,18,10.4+4.25*i,z) for i in range(9))
+        assert all(inside(panel,x,10.4,z) for x in (12,56,96))
+    assert inside(doc.PortGrille,107,27,5.1)
+    assert not inside(doc.PortGrille,56,27,5.1)
+    assert inside(doc.TailGrille,56,27,310.1)
+    # On both rolls the inner land survives while the outer edge recedes.
+    for end,direction in [(3.2,1),(312,-1)]:
+        for angle in (15,30,45,60,75):
+            a=math.radians(angle)
+            def on_roll(r,depth):
+                return inside(doc.FanCover,10-r*math.cos(a),15.2-r*math.sin(a),end+direction*depth)
+            assert on_roll(12,.3) and not on_roll(13.2,.3) and on_roll(13.2,2)
 
 gpu=parts(e)
 assert [o.Name for o in parts(d)]==[o.Name for o in gpu]
@@ -42,6 +62,7 @@ frame=e.Chassis.Group
 lead=e.Adapters.Group
 assert len(frame)==18 and len(lead)==len(zs) and len(e.Probes.Group)==9
 for doc in (d,e):
+    check_shroud(doc)
     for attr,value in RX.items():
         if attr in ('Outboard','RearOverhang'):continue
         assert abs(getattr(doc.RX,attr).Value-value)<1e-5,attr
@@ -110,12 +131,16 @@ for doc in [d,e]:
     assert abs(doc.PowerSocket.Shape.BoundBox.Center.z-target)<1e-5
     assert abs(doc.TailBoss.Shape.BoundBox.Center.y-39.5)<1e-5
     assert abs(doc.RX.TailClearance.Value-.5)<1e-5
+    for panel,posts in [(doc.PortGrille,[doc.IOStand004,doc.IOStand005]),
+                        (doc.TailGrille,[doc.TailBoss,doc.TailBoss001,doc.TailBoss002])]:
+        assert all(panel.Shape.common(post.Shape).Volume<1e-5 for post in posts)
     if doc==e:
         assert abs(e.Lead.Shape.BoundBox.Center.z-target)<1e-5
         assert abs(e.Lead.Shape.BoundBox.ZLength-19)<1e-5
         # Moving the hole pattern back to the previous revision must fail on five slots.
         assert [i for i,o in enumerate(e.Probes.Group) if
             o.Shape.common((e.Frame02 if i<6 else e.Frame16).Shape).Volume>1e-5]==[4,5,6,7,8]
+rep['shroud_test']='PASS: closed end panels, open I/O bay, both bevels and editable boss clearances'
 rep['edit_test']='PASS in both FCStd files; changes discarded'
 CHECKS.mkdir(parents=True,exist_ok=True)
 (CHECKS/('checks_XT.json' if xt else 'checks.json')).write_text(json.dumps(rep,ensure_ascii=False,indent=2)+'\n')

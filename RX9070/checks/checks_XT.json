@@ -67,8 +67,8 @@
       51.0,
       355.5
     ],
-    "solids": 597,
-    "sum_volume": 439545.13801
+    "solids": 594,
+    "sum_volume": 450070.94165
   },
   "assembly_card": {
     "bounds": [
@@ -79,8 +79,8 @@
       51.0,
       355.5
     ],
-    "solids": 597,
-    "sum_volume": 439545.13801
+    "solids": 594,
+    "sum_volume": 450070.94165
   },
   "step": {
     "bounds": [
@@ -91,8 +91,8 @@
       51.0,
       355.5
     ],
-    "solids": 597,
-    "sum_volume": 439545.13801
+    "solids": 594,
+    "sum_volume": 450070.93912
   },
   "adapters": [
     [
@@ -242,5 +242,6 @@
     "FarMargin": 12.55,
     "PlugGap": 1.5
   },
+  "shroud_test": "PASS: closed end panels, open I/O bay, both bevels and editable boss clearances",
   "edit_test": "PASS in both FCStd files; changes discarded"
 }

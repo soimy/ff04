@@ -1,5 +1,6 @@
 # Private originals and local exports
 /.local/
+/ref/
 /original/*
 !/original/README.md
 !/original/inventory.json
