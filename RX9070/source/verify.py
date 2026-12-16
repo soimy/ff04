@@ -39,6 +39,19 @@ def check_shroud(doc):
     assert inside(doc.PortGrille,107,27,5.1)
     assert not inside(doc.PortGrille,56,27,5.1)
     assert inside(doc.TailGrille,56,27,310.1)
+    # The PCIe edge has a continuous web behind four raised ribs. Only
+    # the two windows below the last rib expose the heat sink.
+    side=doc.SideRibs
+    assert len(side.Shape.Solids)==1
+    for z in (10,80,153,220,290):
+        for i in range(4):
+            gap=6.5+4.25*i
+            assert inside(side,110.6,gap,z) and not inside(side,112,gap,z)
+            assert inside(side,112,gap+1.8,z)
+    for z in (20,80,143,163,220,280):
+        assert all(not inside(side,110.6,y,z) for y in (23,30,40))
+    for z,depth in [(10,30.5),(153,45.6),(290,49.1)]:
+        assert inside(side,110.6,depth-.2,z) and not inside(side,110.6,depth+.2,z)
     # On both rolls the inner land survives while the outer edge recedes.
     for end,direction in [(3.2,1),(312,-1)]:
         for angle in (15,30,45,60,75):
@@ -141,6 +154,7 @@ for doc in [d,e]:
         assert [i for i,o in enumerate(e.Probes.Group) if
             o.Shape.common((e.Frame02 if i<6 else e.Frame16).Shape).Volume>1e-5]==[4,5,6,7,8]
 rep['shroud_test']='PASS: closed end panels, open I/O bay, both bevels and editable boss clearances'
+rep['pcie_skirt_test']='PASS: solid web, four full-length ribs, two open windows and three supports'
 rep['edit_test']='PASS in both FCStd files; changes discarded'
 CHECKS.mkdir(parents=True,exist_ok=True)
 (CHECKS/('checks_XT.json' if xt else 'checks.json')).write_text(json.dumps(rep,ensure_ascii=False,indent=2)+'\n')

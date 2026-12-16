@@ -68,7 +68,7 @@
       355.5
     ],
     "solids": 594,
-    "sum_volume": 450070.94165
+    "sum_volume": 452922.94974
   },
   "assembly_card": {
     "bounds": [
@@ -80,7 +80,7 @@
       355.5
     ],
     "solids": 594,
-    "sum_volume": 450070.94165
+    "sum_volume": 452922.94974
   },
   "step": {
     "bounds": [
@@ -92,7 +92,7 @@
       355.5
     ],
     "solids": 594,
-    "sum_volume": 450070.93912
+    "sum_volume": 452922.94721
   },
   "adapters": [
     [
@@ -243,5 +243,6 @@
     "PlugGap": 1.5
   },
   "shroud_test": "PASS: closed end panels, open I/O bay, both bevels and editable boss clearances",
+  "pcie_skirt_test": "PASS: solid web, four full-length ribs, two open windows and three supports",
   "edit_test": "PASS in both FCStd files; changes discarded"
 }

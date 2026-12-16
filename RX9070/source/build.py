@@ -195,6 +195,7 @@ def end_panel(g,key,label,blank,recess,axes,radius,end_z):
     ob.setExpression('Placement.Base.z',body)
     paint(ob,black)
     physical.append(ob)
+    return base.Shape
 
 def end_panels(g,inside):
     # Keep the short return beyond the HDMI jack. The stepped bay below
@@ -216,8 +217,24 @@ def end_panels(g,inside):
     xs=[RX['TailX']+i*RX['TailPitch'] for i in range(3)]
     rail=box(xs[0],y-2.9,307,xs[-1]-xs[0],5.8,5)
     pads=[rail]+[cyl(x,y,307,3.95,5) for x in xs]
-    end_panel(g,'TailGrille','卡尾  ·  封板与三孔加强筋',tail.fuse(pads),recess.cut(pads),
-              [(x,'RX.TopRowY') for x in tails],3.55,312)
+    tail_blank=end_panel(g,'TailGrille','卡尾  ·  封板与三孔加强筋',tail.fuse(pads),recess.cut(pads),
+                         [(x,'RX.TopRowY') for x in tails],3.55,312)
+    add(g,'SideRibs','PCIe 侧  ·  连续封板与双排风窗',pcie_skirt(tail_blank),black)
+
+def pcie_skirt(tail):
+    # IMG_1430 / IMG_1431: sweep the tail's tangent face to continue both
+    # the solid web and the exact rib bevels onto the PCIe side.
+    start=3.2+END_WALL
+    stop=tail.BoundBox.ZMin
+    profile=next(f for f in tail.Faces if f.BoundBox.ZMax<stop+1e-6)
+    skirt=profile.extrude(-Z*(stop-start))
+    edge=RIB_Y[3]+RIB_HEIGHT
+    def window(z1,z2):
+        return fil(box(109,edge,z1,5,30,z2-z1),1,X,lambda p:p.y<edge+1)
+    # Four long ribs span the two openings. The remaining short ribs stay
+    # on the I/O return, the centre foot above the PCB and the tail support.
+    return cut(skirt,window(15.5,145.5),window(160.5,283),
+               box(109,30.5,start-1,5,21,15),box(109,45.6,140,5,6,25)).removeSplitter()
 
 def cover(g):
     outer=fil(rolled(0),13,Y,lambda p:p.x>110 and p.z>310)
@@ -242,17 +259,10 @@ def cover(g):
     lines.append(elbow)
     pin=lines[0].fuse(lines[1:]).common(front.extrude(-Y*.2)).cut(openings).removeSplitter()
     add(g,'Trim','正面银色分隔线',pin,accent)
-    # Side pillars and the thin comb on the PCIe edge.
+    # Power-side pillars extend the rolled edge down to the board.
     supports=[skin.common(box(-4,22.3,z,2.4,h,w)) for z,w,h in [(3.2,21,23.2),(139,15,23.2),(289.5,22.5,26.8)]]
     supports[-1]=cut(supports[-1],*[cyl(-5,y,z,1.15,6,X) for y in [29.5,35] for z in [294,299,304]])
     add(g,'SideSupports','供电侧  ·  两段排风窗 / 中柱',bundle(supports),shell)
-    start=3.2+END_WALL
-    side=112.5-END_WALL
-    ribs=[box(side,3.6,start,END_WALL,2.2,299-start)]
-    ribs.extend(box(side,y,start,END_WALL,RIB_HEIGHT,299-start) for y in RIB_Y[:5])
-    ribs.extend(box(side,5.8,z,END_WALL-RELIEF,h-5.8,w) for z,w,h in
-                [(start,13.2-start,30.5),(151,15,45.6),(283,16,45.6)])
-    add(g,'SideRibs','PCIe 侧  ·  纵向格栅',ribs[0].fuse(ribs[1:]).removeSplitter(),black)
     end_panels(g,inside)
 
 
