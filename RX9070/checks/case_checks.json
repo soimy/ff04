@@ -1,4 +1,5 @@
 {
+  "model": "PRIME RX 9070 OC",
   "compatible": {
     "failed_3mm_pins": [],
     "adapter_collisions_mm3": []
@@ -27,8 +28,118 @@
     "CaseDepth": 150.0,
     "CaseHeight": 369.0
   },
-  "straight_XT_envelope_overlap_mm3": 389.565,
+  "airflow": {
+    "plug_projection_mm": 22,
+    "rear_grille": {
+      "aligned_columns": 12,
+      "columns_x_mm": [
+        14.1,
+        25.1,
+        36.1,
+        47.1,
+        58.1,
+        69.1,
+        80.1,
+        91.1,
+        102.1,
+        128.9,
+        139.9,
+        150.9,
+        161.9,
+        172.9
+      ],
+      "z_limits_mm": [
+        235.5,
+        331.5
+      ]
+    },
+    "projected_open_area_mm2": {
+      "09_Upper_screen": {
+        "gpu_window": 4746.47,
+        "gpu_past_psu": 3269.23,
+        "gpu_through_grille": 1791.91,
+        "gpu_with_all_plugs": 1314.26,
+        "psu_fan_disk": 6647.61,
+        "psu_intake": 2767.83,
+        "psu_side_exhaust": 1413.42
+      },
+      "A2_Upper_plain": {
+        "gpu_window": 4746.47,
+        "gpu_past_psu": 3269.23,
+        "gpu_through_grille": 1791.91,
+        "gpu_with_all_plugs": 1314.26,
+        "psu_fan_disk": 6647.61,
+        "psu_intake": 2767.83,
+        "psu_side_exhaust": 1413.42
+      }
+    },
+    "thermal_tested": false
+  },
+  "references": {
+    "hidden": [
+      "GPU9070",
+      "SFX",
+      "ITX",
+      "CpuCooler",
+      "PlugSpace"
+    ],
+    "gpu_features": 56,
+    "gpu_solids": 586,
+    "bounds_mm": {
+      "GPU9070": [
+        -4.0,
+        1.0,
+        43.5,
+        126.0,
+        51.0,
+        355.5
+      ],
+      "SFX": [
+        70.0,
+        71.0,
+        219.0,
+        170.0,
+        134.5,
+        344.0
+      ],
+      "ITXPCB": [
+        13.8,
+        64.0,
+        37.26,
+        183.8,
+        65.6,
+        207.26
+      ],
+      "CpuCooler": [
+        40.0,
+        73.6,
+        55.0,
+        160.0,
+        140.6,
+        175.0
+      ],
+      "PlugSpace": [
+        48.0,
+        76.5,
+        229.0,
+        192.0,
+        123.5,
+        330.0
+      ]
+    },
+    "intersections_mm3": []
+  },
+  "xt_clearance": {
+    "supported": false,
+    "straight_lower_spine_mm3": 389.565,
+    "stepped_ITX_PCB_mm3": 451.758
+  },
   "step_parts": 18,
-  "step_volume_error_mm3": 0.00137,
-  "edit_test": "PASS, changed XTNear and Outboard in memory only"
+  "step_volume_error_mm3": 0.00136,
+  "alternate_cpu_position": {
+    "CpuZ": 113.5,
+    "CoolerHeight": 67,
+    "screen_lower_shell_mm3": 33.3675
+  },
+  "edit_test": "PASS, changed CpuX, CpuZ, CoolerHeight, FirstSocket, XTNear and Outboard in memory only"
 }

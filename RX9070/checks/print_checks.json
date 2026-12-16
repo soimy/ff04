@@ -52,13 +52,13 @@
     {
       "id": "05_Upper_spine",
       "print_size": [
-        185.614,
+        169.147,
         163.546,
         18.0
       ],
       "mesh_tolerance": 0,
-      "volume": 129189.358,
-      "triangles": 6816,
+      "volume": 95409.497,
+      "triangles": 6204,
       "file": "01_Main/05_Upper_spine.stl"
     },
     {
@@ -69,8 +69,8 @@
         13.0
       ],
       "mesh_tolerance": 0,
-      "volume": 49735.446,
-      "triangles": 4802,
+      "volume": 48363.871,
+      "triangles": 6168,
       "file": "01_Main/06_PSU_floor.stl"
     },
     {
@@ -81,8 +81,8 @@
         12.0
       ],
       "mesh_tolerance": 0,
-      "volume": 37114.916,
-      "triangles": 3134,
+      "volume": 35672.035,
+      "triangles": 4064,
       "file": "01_Main/07_PSU_cap.stl"
     },
     {
@@ -105,8 +105,8 @@
         139.0
       ],
       "mesh_tolerance": 0,
-      "volume": 390184.575,
-      "triangles": 18004,
+      "volume": 346078.098,
+      "triangles": 47298,
       "file": "01_Main/09_Upper_screen.stl"
     },
     {
@@ -177,8 +177,8 @@
         139.0
       ],
       "mesh_tolerance": 0,
-      "volume": 411443.992,
-      "triangles": 18250,
+      "volume": 367337.39,
+      "triangles": 47544,
       "file": "02_Options/A2_Upper_plain.stl"
     },
     {

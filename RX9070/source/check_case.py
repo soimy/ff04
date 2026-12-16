@@ -1,15 +1,17 @@
 """Verify native case, check the cutouts and export the common print geometry."""
 import FreeCAD as A, Part, PartDesign, Sketcher, MeshPart, Import
 from pathlib import Path
+from itertools import combinations
 import json, sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from measurements import COMMON
+from check_airflow import inspect_airflow
 from ff04_paths import CAD, STEP, CHECKS
 
 work=Path(sys.argv[1]).resolve()
 work.mkdir(parents=True,exist_ok=True)
 d=A.openDocument(str(CAD/(COMMON+'.FCStd')))
-card=A.openDocument(str(CAD/'FF04_RX9070XT_Check.FCStd'))
+card=A.openDocument(str(CAD/'FF04_RX9070_Check.FCStd'))
 d.recompute()
 assert not [o.Name for o in d.Objects if 'Invalid' in o.State]
 items={o.PartID:o for o in d.Objects if 'PartID' in o.PropertiesList}
@@ -25,9 +27,9 @@ def fit_report(case):
         for obj in [o for o in case.Objects if 'PartID' in o.PropertiesList and not o.PartID.startswith('T')]:
             if not obj.Shape.BoundBox.intersect(lead.Shape.BoundBox):continue
             v=lead.Shape.common(obj.Shape).Volume
-            if v>1e-5:adapters.append([['XTNear','P1','P2'][j],obj.PartID,round(v,4)])
+            if v>1e-5:adapters.append([['P1','P2'][j],obj.PartID,round(v,4)])
     return dict(failed_3mm_pins=holes,adapter_collisions_mm3=adapters)
-r=dict(compatible=fit_report(d))
+r=dict(model='PRIME RX 9070 OC',compatible=fit_report(d))
 print('Fit',r,flush=True)
 assert r['compatible']==dict(failed_3mm_pins=[],adapter_collisions_mm3=[])
 def overlap(o,x,y,z,w,h,l):
@@ -50,13 +52,50 @@ for ext in ['', '001']:
     sleeve(top,7,77,209,1.8,2.99,5,A.Vector(0,0,1))
 r['preserved']=['ITX hole R1.8 at X20.15 Z197.10 and surrounding material to R4.49',
                 'key and mortise at X4 Y67','seam screw X7 Y77 ring to R2.99']
-for cable,ref in zip(card.Adapters.Group,[d.XTEnvelope,d.TwinPlug,d.TwinPlug001]):
+assert len(card.Adapters.Group)==2 and not d.getObject('XTEnvelope')
+for cable,ref in zip(card.Adapters.Group,[d.TwinPlug,d.TwinPlug001]):
     assert abs(cable.Shape.Volume-ref.Shape.Volume)<1e-5
     assert (cable.Shape.Solids[0].CenterOfMass-ref.Shape.Solids[0].CenterOfMass).Length<1e-5
 r['fit_mm']={k:round(getattr(d.Fit,k).Value,4) for k in ['StartZ','EndZ','Span','SeamY','ReturnY','XTNear','FirstSocket','SecondSocket','Pitch','Outboard','RearOverhang','PlugWidth','TabX','TabZ','CaseWidth','CaseDepth','CaseHeight']}
-# Confirm why the XT-only routing step matters, independent of the proposed path.
-r['straight_XT_envelope_overlap_mm3']=round(overlap(d.LowerReturn,14.65,52,199.95,40.35,13.5,18.5),4)
-assert r['straight_XT_envelope_overlap_mm3']>0
+def bounds(shape):
+    bb=shape.BoundBox
+    return [round(v,4) for v in (bb.XMin,bb.YMin,bb.ZMin,bb.XMax,bb.YMax,bb.ZMax)]
+
+# App::Part keeps the visible children ready for a single Space toggle.
+hardware=[d.SFX,d.ITX,d.CpuCooler,d.PlugSpace]
+for part in [d.GPU9070]+hardware:
+    assert not part.Visibility and part.Shape.isValid() and part.Shape.Solids,part.Name
+    assert all(s.isClosed() and s.Volume>0 for s in part.Shape.Solids),part.Name
+gpu=[o for g in card.Card.Group for o in g.Group if o.Visibility]
+assert len(gpu)==sum(len(g.Group) for g in d.GPU9070.Group)
+for src in gpu:
+    dst=d.getObject('GPU'+src.Name)
+    assert dst.Visibility and bounds(src.Shape)==bounds(dst.Shape),src.Name
+    assert near(src.Shape.Volume,dst.Shape.Volume),src.Name
+r['airflow']=inspect_airflow(d,bounds)
+assert bounds(d.ITXPCB.Shape)==[13.8,64,37.26,183.8,65.6,207.26]
+assert bounds(d.CpuCooler.Shape)==[40,73.6,55,160,140.6,175]
+clashes=[]
+fixed=[obj for k,obj in items.items() if not k.startswith('T')]
+for a,b in combinations(fixed+[d.TwinPlug,d.TwinPlug001,d.GPU9070]+hardware,2):
+    if b not in hardware or not a.Shape.BoundBox.intersect(b.Shape.BoundBox):continue
+    vol=a.Shape.common(b.Shape).Volume
+    if vol>1e-5:clashes.append([a.Name,b.Name,round(vol,5)])
+r['references']=dict(hidden=[o.Name for o in [d.GPU9070]+hardware],
+                     gpu_features=len(gpu),gpu_solids=len(d.GPU9070.Shape.Solids),
+                     bounds_mm={o.Name:bounds(o.Shape) for o in [d.GPU9070,d.SFX,d.ITXPCB,d.CpuCooler,d.PlugSpace]},
+                     intersections_mm3=clashes)
+assert not clashes,clashes
+# Regression only. The XT clearance model has no ITX board in its frame.
+# Check its actual stepped lead against the ITX PCB as well as a straight alternative.
+xt_case=A.openDocument(str(CAD/'FF04_RX9070XT_Check.FCStd'))
+third=xt_case.Adapters.Group[0].Shape
+straight=overlap(d.LowerReturn,14.65,52,third.BoundBox.ZMin,40.35,13.5,third.BoundBox.ZLength)
+stepped=third.common(d.ITXPCB.Shape).Volume
+assert straight>0 and stepped>0
+r['xt_clearance']=dict(supported=False,straight_lower_spine_mm3=round(straight,4),
+                      stepped_ITX_PCB_mm3=round(stepped,4))
+A.closeDocument(xt_case.Name)
 print('Hardware OK',r,flush=True)
 rows=[]
 ex=A.newDocument('ExportCase')
@@ -73,8 +112,16 @@ for k,o in items.items():
         assert (o.Shape.Solids[0].CenterOfMass-snap.Shape.Solids[0].CenterOfMass).Length<.001
     rows.append(dict(id=k,source=o.SourceSTL,active=o.BuildSet=='Main',volume=round(o.Shape.Volume,5)))
     MeshPart.meshFromShape(Shape=o.Shape,LinearDeflection=.025,AngularDeflection=.12,Relative=False).write(str(work/(k+'.stl')))
-for obj in d.Reference.Group:
-    MeshPart.meshFromShape(Shape=obj.Shape,LinearDeflection=.025,AngularDeflection=.12,Relative=False).write(str(work/('REF_'+obj.Name+'.stl')))
+# Keep simple watertight clearance meshes for the print round trip only.
+# The detailed reference assemblies above never enter the print/STEP selection.
+refs={obj.Name:obj.Shape for obj in d.Reference.Group}
+bb=d.SFX.Shape.BoundBox
+refs['PowerUnit']=Part.makeBox(bb.XLength,bb.YLength,bb.ZLength,A.Vector(bb.XMin,bb.YMin,bb.ZMin))
+refs['Shroud']=Part.makeBox(d.Fit.CardWidth.Value-13,d.Fit.CardThickness.Value,d.Fit.CardLength.Value,
+                           A.Vector(d.Fit.EdgeX.Value,d.Fit.FanY.Value,d.Fit.PortPlane.Value))
+refs['Fingers']=Part.makeBox(13,1.6,86,A.Vector(113,45.8,d.Fit.PortPlane.Value+46))
+for name,shape in refs.items():
+    MeshPart.meshFromShape(Shape=shape,LinearDeflection=.025,AngularDeflection=.12,Relative=False).write(str(work/('REF_'+name+'.stl')))
 (work/'parts.json').write_text(json.dumps(rows,indent=2))
 ex.recompute()
 STEP.mkdir(parents=True,exist_ok=True)
@@ -86,14 +133,26 @@ r['step_parts']=len(selected)
 r['step_volume_error_mm3']=round(abs(sum(o.Shape.Volume for o in selected)-sum(b.Volume for b in res.Solids)),5)
 assert r['step_volume_error_mm3']<1
 print('STEP',r['step_parts'],r['step_volume_error_mm3'],flush=True)
+# A different socket location can put the 67 mm fan frame on the bottom ledge.
+d.Fit.CpuZ=113.5
+d.recompute()
+risk=d.CpuCooler.Shape.common(d.BottomHoles.Shape).Volume
+assert risk>0
+r['alternate_cpu_position']=dict(CpuZ=113.5,CoolerHeight=67,screen_lower_shell_mm3=round(risk,4))
+d.Fit.CpuX=102
+d.Fit.CoolerHeight=72
+d.Fit.FirstSocket=185.2
 d.Fit.XTNear=165.2
 d.Fit.Outboard=9
 d.recompute()
-assert near(d.Fit.StartZ.Value,194.45) and near(d.XTEnvelope.Shape.BoundBox.XMin,-13)
+assert near(d.Fit.StartZ.Value,194.45) and near(d.TwinPlug.Shape.BoundBox.XMin,-13)
+assert near(d.TwinPlug.Shape.BoundBox.Center.z,228.7)
+assert bounds(d.CpuCooler.Shape)==[42,73.6,53.5,162,145.6,173.5]
+assert near(d.CpuSocket.Shape.BoundBox.Center.x,102) and near(d.CpuSocket.Shape.BoundBox.Center.z,113.5)
 assert near(d.XTTick.Shape.BoundBox.Center.z,165.2)
 assert all(len(o.Shape.Solids)==1 and o.Shape.isValid() for o in items.values())
 assert not [o.Name for o in d.Objects if 'Invalid' in o.State]
-r['edit_test']='PASS, changed XTNear and Outboard in memory only'
+r['edit_test']='PASS, changed CpuX, CpuZ, CoolerHeight, FirstSocket, XTNear and Outboard in memory only'
 CHECKS.mkdir(parents=True,exist_ok=True)
 (CHECKS/'case_checks.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
 print('PASS')

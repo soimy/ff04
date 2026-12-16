@@ -6,7 +6,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from measurements import COMMON, RX, XT_NEAR, PLUG_WIDTH
 
 from ff04_paths import CAD
-import case_features
+import case_features, fit_hardware
 V=A.Vector
 
 def dims(o,k,v):
@@ -34,17 +34,17 @@ def combined(base,extra):
     return tool
 
 def settings():
-    f.Label='00   |   PRIME 9070 + XT    ·    共用机壳 Fit  [mm]'
+    f.Label='00   |   PRIME RX 9070    ·    双 8-pin Fit  [mm]'
     for k in ('FirstSocket','SecondSocket','SocketY','OutsideA','OutsideB','OutsideY','InnerY','TopRowY','CardLength'):
         setattr(f,k,RX[k])
     for k,v,tip in [
-        ('XTNear',XT_NEAR,'仅 XT 多出的插座，距挡板内面，按照片推算'),
+        ('XTNear',XT_NEAR,'窗口与试尺的近端基准，XT 暂停支持'),
         ('Outboard',RX['Outboard'],'180° 弯头超出供电侧外罩 W 的距离'),
         ('RearOverhang',RX['RearOverhang'],'180° 弯头超出背板 B 的距离'),
         ('SeamY',66.5,'上下壳接缝处缺口终点，保留 Y=67 的定位榫'),
         ('TabX',15.65,'下中梁近端台阶 X，保护 X=20.15 的主板孔'),
         ('TabZ',201.6,'下中梁宽槽起点，保护 Z=197.1 的主板孔')]:
-        f.addProperty('App::PropertyLength',k,'07 PRIME  兼容两款',tip)
+        f.addProperty('App::PropertyLength',k,'07 PRIME  窗口与弯头',tip)
         setattr(f,k,v)
     f.PlugWidth=PLUG_WIDTH
     f.setExpression('StartZ','PortPlane + XTNear - PlugWidth / 2 - EndMargin')
@@ -71,13 +71,13 @@ def cuts():
     for tail in ('','001'):
         lower=d.getObject('BottomHoles'+tail)
         upper=d.getObject('TwinSocketNotch'+tail)
-        low=block('SeamLow','下壳 · 三插座让位',('Fit.LeftX - 2 mm',23,'Fit.StartZ'),
+        low=block('SeamLow','下壳 · 接缝让位',('Fit.LeftX - 2 mm',23,'Fit.StartZ'),
                   ('19 mm - Fit.LeftX','Fit.SeamY - 23 mm','216 mm - Fit.StartZ'))
         lower.Tool.Links=lower.Tool.Links+[low]
         high=block('SeamHigh','上壳 · 接缝处窄槽',('Fit.LeftX - 2 mm',23,'Fit.StartZ'),
                    ('19 mm - Fit.LeftX','Fit.SeamY - 23 mm','216 mm - Fit.StartZ'))
         wide=upper.Tool
-        wide.Label='2 / 3 × 8-pin · 上壳让位'
+        wide.Label='双 8-pin · 上壳让位'
         wide.setExpression('Placement.Base.z','215 mm')
         wide.setExpression('Height','Fit.EndZ - 215 mm')
         upper.Tool=combined(wide,high)
@@ -85,44 +85,22 @@ def cuts():
     win=d.SpineLowerWindow
     win.setExpression('Placement.Base.z','Fit.TabZ')
     win.setExpression('Height','Fit.EndZ + 3 mm - Fit.TabZ')
-    lip=block('SpineToe','XT · 下中梁窄槽',('Fit.LeftX - 2 mm',23,'Fit.StartZ'),
+    lip=block('SpineToe','下中梁 · 近端窄槽',('Fit.LeftX - 2 mm',23,'Fit.StartZ'),
               ('Fit.TabX - Fit.LeftX + 2 mm','Fit.ReturnY - 23 mm','Fit.TabZ + 1 mm - Fit.StartZ'))
     d.LowerReturn.Tool=combined(win,lip)
-    tick=block('XTTick','XT · 靠接口端的插座标记',(-1,4,'Fit.XTNear - 0.4 mm'),(5,5,.8))
+    tick=block('XTTick','近端刻口 · 干涉核对用',(-1,4,'Fit.XTNear - 0.4 mm'),(5,5,.8))
     d.TestGaugeTools.Links=d.TestGaugeTools.Links+[tick]
-    d.TestGauge.Label='T1   2 / 3 × 8-pin · 最靠挡边的刻口仅 XT 使用'
+    d.TestGauge.Label='T1  双 8-pin · 使用离挡边较远的两个刻口'
 
 def leads():
-    # Approximate adapter profile and a routing corridor. The XT-only return
-    # must clear the step in the lower spine, so the wire runs behind Y=58.
-    for i,key in enumerate(['FirstSocket','SecondSocket','XTNear']):
-        z='Fit.PortPlane + Fit.'+key+' - Fit.PlugWidth / 2'
-        if i<2:
-            p,t,u=[d.getObject(n+suffix(i)) for n in ('MatingPlug','Turn','Lead')]
-            p.setExpression('Length','Fit.Outboard')
-            p.setExpression('Placement.Base.x','Fit.EdgeX - Fit.Outboard')
-            t.setExpression('Placement.Base.x','Fit.EdgeX - Fit.Outboard')
-            t.setExpression('Length','Fit.Outboard - 3 mm')
-            t.setExpression('Width','51 mm + Fit.RearOverhang - Fit.SocketY - 8 mm')
-            u.setExpression('Width','Fit.RearOverhang - 1 mm')
-        else:
-            p=block('XTPlug','XT 额外插头',('Fit.EdgeX - Fit.Outboard','Fit.SocketY - 8 mm',z),
-                    ('Fit.Outboard',16,'Fit.PlugWidth'))
-            t=block('XTBend','XT 回折',('Fit.EdgeX - Fit.Outboard','Fit.SocketY + 8 mm',z),
-                    ('Fit.Outboard - 3 mm','51 mm + Fit.RearOverhang - Fit.SocketY - 8 mm','Fit.PlugWidth'))
-            u=block('XTLead','XT 弯头后段',('Fit.EdgeX - 3 mm',52,z),
-                    ('Fit.TabX - Fit.EdgeX + 2 mm','Fit.RearOverhang - 1 mm','Fit.PlugWidth'))
-            wire=block('XTRoute','XT 线束 · 仅示意',('Fit.TabX - 1 mm',59,z),
-                    ('56 mm - Fit.TabX','Fit.RearOverhang - 8 mm','Fit.PlugWidth'))
-            third=d.addObject('Part::MultiFuse','XTEnvelope')
-            third.Label='XT 专用 · 额外 8-pin 与线束通道假设'
-            third.Shapes=[p,t,u,wire]
-            third.Refine=True
-            d.Reference.addObject(third)
-            third.ViewObject.ShapeColor=(.9,.42,.09)
-            third.ViewObject.Transparency=18
-            third.Visibility=False
-    d.Fingers.setExpression('Placement.Base.z','Fit.PortPlane + 46 mm')
+    for i in range(2):
+        p,t,u=[d.getObject(n+suffix(i)) for n in ('MatingPlug','Turn','Lead')]
+        p.setExpression('Length','Fit.Outboard')
+        p.setExpression('Placement.Base.x','Fit.EdgeX - Fit.Outboard')
+        t.setExpression('Placement.Base.x','Fit.EdgeX - Fit.Outboard')
+        t.setExpression('Length','Fit.Outboard - 3 mm')
+        t.setExpression('Width','51 mm + Fit.RearOverhang - Fit.SocketY - 8 mm')
+        u.setExpression('Width','Fit.RearOverhang - 1 mm')
 
 def run():
     global d,f
@@ -147,6 +125,7 @@ def run():
         if o.isDerivedFrom('Part::Feature'):o.Visibility=getattr(o,'BuildSet','')=='Main'
     d.Reference.Visibility=False
     d.Gauges.Visibility=False
+    fit_hardware.add_references(d)
     d.recompute()
     print('window',f.StartZ,f.EndZ,f.Span,flush=True)
     G.activeDocument().activeView().fitAll()
@@ -154,7 +133,8 @@ def run():
     print('Saved',flush=True)
 
 if __name__=='__main__':
-    try:run()
+    try:
+        run()
     except BaseException:
         traceback.print_exc()
         os._exit(1)

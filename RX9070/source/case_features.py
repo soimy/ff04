@@ -5,6 +5,7 @@ from ff04_paths import ORIGINAL
 
 V=App.Vector
 RX=True
+ITX_HOLES=((20.15,197.10),(177.63,197.10),(177.63,65.02),(20.15,42.16))
 MANIFEST=json.loads((ORIGINAL/'inventory.json').read_text())
 shell=(.225,.275,.328)
 rim=(.325,.389,.45)
@@ -378,6 +379,47 @@ def lower_wall(wall,is_v2):
         holes_z('DowelHoles','电源托架定位孔',209,6,PIN),
         drilled('ShieldScrews','护板螺钉盲孔','x',189,6.5,[(97.51,48.97,1.8),(91.23,206.36,1.8)]))
     return wall
+def grille(key, label, axis, pos, depth, rows, width=6):
+    sketch=plane(key+'Sketch',label,axis,pos)
+    for u,start,stop in rows:
+        loop(sketch,round_rect(u-width/2,start,width,stop-start,2))
+    return pad(sketch,key,label,depth)
+
+
+def rear_grille():
+    # Match the lower shell's two banks, including its stagger and centre
+    # reveal. Two more columns on the GPU side cover the end of the window.
+    short_ends=[(235.5,248.91),(253.51,281.20),(285.80,313.49),(318.09,331.5)]
+    long_ends=[(235.5,265.05),(269.65,297.35),(301.95,331.5)]
+    def columns(start,count,short_first):
+        return [(round(start+11*i,1),a,b) for i in range(count)
+                for a,b in (short_ends if (i%2==0)==short_first else long_ends)]
+    # Keep the two tools independently editable. Both cover the full height.
+    gpu=columns(14.1,6,True)
+    intake=columns(80.1,3,True)+columns(128.9,5,False)
+    return gpu,intake
+
+
+def upper_vents(wall):
+    gpu,intake=rear_grille()
+    exhaust=[]
+    for i in range(5):
+        # Align the +X exhaust columns with the lower side grille.
+        y=82.96+11*i
+        spans=([(220.1,246.59),(251.87,278.86),(284.14,298)] if i%2 else
+               [(220.1,230.46),(235.74,262.73),(268.01,295)])
+        exhaust.extend((y,a,b) for a,b in spans)
+    # An extra 0.4 mm per side maintains intake area at the wider pitch.
+    fan=grille('SFXIntake','背面矩形格栅 · SFX 进风','y',151,16,intake,6.8)
+    vent=grille('GPUExhaust','背面矩形格栅 · 显卡排风','y',151,16,gpu,6.8)
+    side=grille('ACExhaust','交流口侧 · 电源排风','x',182,20,exhaust)
+    # The +X shoulder normally narrows to 15 mm at the C13 plug.
+    # Leave the upper insert seats (Z >= 335) and outer skin intact.
+    pocket=profile('ACPlugPocket','低矮 C13 弯头内沉','x',183.8,
+                      '16.2 mm - Fit.Skin',round_rect(77,300,50,32.5,3))
+    return cut('OutsideAir','上壳 · 电源进排风和显卡贯穿孔',
+                     wall,fan,vent,side,pocket)
+
 def upper_wall(wall,screen):
     wall=cut('PanelSlots','上壳 · 接缝榫槽',wall,
         profile('Mortises','十二处定位榫槽','z',208.9,5.3,*[rect(x,y,w,h) for x,y,w,h in KEYS+TABS]))
@@ -422,7 +464,7 @@ def upper_wall(wall,screen):
         holes_z('JoinInserts','接缝嵌件',208,6,JOIN),
         holes_z('FrameInserts','顶框嵌件',343,6,top_holes),
         holes_z('SFXInserts','上托嵌件',335,5.5,[(10,75.1),(10,124),(190,77),(190,123.1)]))
-    return wall
+    return upper_vents(wall)
 def panels(i):
     top=i in (3,9)
     wall=panel_pockets(shell_outline(top),top)
@@ -487,24 +529,31 @@ def ac_socket():
     return body
 def supply(is_top):
     if not is_top:
-        outline=[(63.7,58.2),(180,58.2),(180,69.5),(195.8,69.5),(195.8,89.5),(150.8,89.5),(138.8,101.5),
-                (138.8,145.8),(118.8,145.8),(118.8,139.5),(50,139.5),(50,145.8),(29.3,145.8),(29.3,139.5),
-                (11,139.5),(11,99.5),(4.2,99.5),(4.2,81),(11,81),(11,69.5),(63.7,69.5)]
-        base=profile('PowerFloor','SFX 下托 · 外形及 R10 窗','z',214,7,outline,round_rect(36.8,80,84,49,10))
-        base=pocket(base,'PsuSeat','SFX 下承台',(31.7,71.9,219),(101.1,65.2,3))
+        outline = [(63.7,58.2),(180,58.2),(180,69.5),(195.8,69.5),(195.8,89.5),
+                (183.5,89.5),(173.5,99.5),(173.5,139.5),(138.8,139.5),
+                (138.8,145.8),(118.8,145.8),(118.8,139.5),(50,139.5),
+                (50,145.8),(29.3,145.8),(29.3,139.5),(11,139.5),(11,99.5),
+                (4.2,99.5),(4.2,81),(11,81),(11,69.5),(63.7,69.5)]
+        base=profile('PowerFloor','SFX 下托 · 电源和模组过线窗','z',214,7,outline,
+                     round_rect(78,78.5,84,49,9),round_rect(18,83,46,42,7),
+                     round_rect(23,128.5,13,3.5,1.5),round_rect(46,128.5,13,3.5,1.5))
+        base=pocket(base,'PsuSeat','SFX 下承台',(69.6,70.6,219),(100.8,64.4,3))
         base=fuse('StopsFloor','下托 · 两个限位角',base,profile('FloorLugs','限位角','z',220.8,6.2,
-                [(29.3,139.5),(29.3,124.5),(31.7,124.5),(31.7,137.1),(44.3,137.1),(44.3,139.5)],
-                [(119.3,69.5),(134.3,69.5),(134.3,84.5),(132.8,84.5),(132.8,71.9),(119.3,71.9)]))
+                [(66.7,138),(66.7,121.5),(69.6,121.5),(69.6,135),(83,135),(83,138)],
+                [(157,67.5),(173.5,67.5),(173.5,84),(170.4,84),(170.4,70.6),(157,70.6)]))
         return cut('PowerBottom','下托连接孔',base,holes_z('DowelClearance','四点连接孔',213,9,PIN),
               drilled('PsuBaseScrew','中梁六孔','y',64,7,[(x,217.5,1.8) for x in [70,88.6,107.2,125.8,144.4,163]]))
-    outline=[(30,58.2),(177.04,58.2),(177.04,69.1),(195,69.1),(195,84.1),(150,84.1),(141.9,92.1),
-             (141.9,108.1),(150,116.1),(195,116.1),(195,131.1),(150,131.1),(134.9,139.1),(28.7,139.1),
-             (28.7,131.1),(5,131.1),(5,116.1),(20,116.1),(28.7,109.14),(28.7,91.06),(20,84.1),(5,84.1),(5,66.6),(30,66.6)]
-    base=profile('PowerClamp','SFX 上托 · 外形及 R10 窗','z',340,6,outline,round_rect(36.6,79.9,85,52,10))
-    base=pocket(base,'PsuTopSeat','SFX 上承台',(31.7,71.9,339),(101,65.2,5.2))
-    base=fuse('StopsCap','上托 · 两个限位角',base,profile('TopLugs','限位角','z',334,6.2,
-           [(116.9,137.1),(132.7,137.1),(132.7,124.1),(134.9,124.1),(134.9,139.1),(116.9,139.1)],
-           [(28.7,69.1),(43.7,69.1),(43.7,71.9),(31.7,71.9),(31.7,84.1),(28.7,84.1)]))
+    outline = [(30,58.2),(177.04,58.2),(177.04,69.1),(195,69.1),(195,84.1),
+           (181,84.1),(173.5,91.6),(173.5,108.6),(181,116.1),(195,116.1),
+           (195,131.1),(173.5,131.1),(173.5,134.8),(146,134.8),(141.7,139.1),
+           (66.5,139.1),(56,131.1),(5,131.1),(5,116.1),(56,116.1),
+           (66.5,105.6),(66.5,94.6),(56,84.1),(5,84.1),(5,66.6),(30,66.6)]
+    base=profile('PowerClamp','SFX 上托 · 电源窗与扎带孔','z',340,6,outline,
+                 round_rect(78,78.5,84,49,9),round_rect(28,74,20,4,1.8),round_rect(28,121,20,4,1.8))
+    base=pocket(base,'PsuTopSeat','SFX 上承台',(69.6,70.6,339),(100.8,64.4,5.2))
+    base=fuse('StopsCap','上托 · 三点限位',base,profile('TopLugs','限位角','z',334,6.2,
+            [(66.5,67.5),(82.5,67.5),(82.5,70.6),(69.6,70.6),(69.6,83.5),(66.5,83.5)],
+            rect(170.4,116.5,3.1,16),rect(122,135,18,3.3)))
     return cut('PowerCap','上托连接孔',base,holes_z('UpperCapDrill','四点连接孔',339,8,[(10,75.1),(10,124),(190,77),(190,123.1)]),
             drilled('PsuCapScrew','中梁连接','y',67,10,[(41.72,342.96,1.8),(151.72,342.96,1.8)]))
 def spring_unit(pos,turn,down=False):
@@ -518,9 +567,6 @@ def spring_unit(pos,turn,down=False):
     if down:rot=rot.multiply(App.Rotation(V(1,0,0),180))
     part.Placement=App.Placement(V(*pos),rot)
     return part
-def spring(j):
-    return spring_unit(*[((170.5,57.6,298.46),-45),((141.1,57.35,313.6),0),
-                         ((183.1,57.7,236.6),90),((37,56.08,313.6),0)][j])
 def bottom_clip():
     # Braced pedestal on the GPU side of the lower spine.
     brace=profile('ClipBrace','下卡座 · 三角支撑','x',149.46,9.48,[(39.86,118.2),(52.4,102.4),(52.4,123),(39.86,123)])
@@ -538,6 +584,34 @@ def duct(screen):
     for pts,tail in [(outer,inner[0]),(inner,outer[0])]:
         b=Part.BSplineCurve()
         b.interpolate([point(*p) for p in pts])
+        if pts is inner:
+            # The hand-fitted inner splines share the interpolation knots
+            # but have distinct control points for 14 (screen) and A3.
+            poles=[
+                (120.62350838116913, 49.36254855556837),
+                (122.31801164751698, 47.55374702768875),
+                (124.91371671489757, 44.4731267856276),
+                (128.24244121529236, 40.1307889666781),
+                (131.67310586796393, 35.20568169496707),
+                (134.98633214190596, 30.044220524877897),
+                (137.86209377652716, 25.11712385825058),
+                (140.18333291287476, 20.759812930484053),
+                (142.07802630059547, 16.53949852341185),
+                (143.30072980292735, 13.116196115156788),
+                (143.83329644069926, 10.897742441890413)] if screen else [
+                (120.61284657417757, 49.37404330167357),
+                (122.3008082092182, 47.57274356322871),
+                (124.88893797618239, 44.503599634541295),
+                (128.21239874684616, 40.17077374241325),
+                (131.6498521688714, 35.23944775062394),
+                (134.96491376025628, 30.078075000206464),
+                (137.8418352609936, 25.152096946505257),
+                (140.16997887728965, 20.785604823014005),
+                (142.06588281223682, 16.56705408978653),
+                (143.29499069002034, 13.132294860626246),
+                (143.8310467831156, 10.904819955688906)]
+            for i,(x,y) in enumerate(poles,2):
+                b.setPole(i,point(x,y))
         curves.extend([b,Part.LineSegment(point(*pts[-1]),point(*tail))])
     ids=s.addGeometry(curves,False)
     s.addConstraint([Sketcher.Constraint('Coincident',i,2,j,1) for i,j in zip(ids,ids[1:]+ids[:1])])
@@ -665,8 +739,7 @@ def spines():
     low([(51.07,168.6),(45.07,174.6),(50.73,174.6),(56.73,168.6)])
     low([(150.41,168.6),(156.41,174.6),(162.07,174.6),(156.07,168.6)])
     bores(s,[(x,36,1.8) for x in (13,120,187)]+[(x,217.5,1.8) for x in (88.6,125.8,163)]+
-          [(20.15,197.10,1.8),(177.63,197.10,1.8),(177.63,65.02,1.8),(20.15,42.16,1.8),
-           (133.38,186.05,1.75),(133.33,78.95,1.75)])
+          [(x,z,1.8) for x,z in ITX_HOLES]+[(133.38,186.05,1.75),(133.33,78.95,1.75)])
     m=pad(s,'SpineBase','下中梁 · 6 mm',6)
     m=fuse('LowerWithClip','下中梁与线卡',m,bottom_clip())
     if RX:m=cut('LowerReturn','双线回折 · 下让位',m,win('SpineLowerWindow','下中梁让位',True))
@@ -686,21 +759,24 @@ def spines():
     web=sketch('Gusset','理线台下肋',(61,0,0),App.Rotation(V(1,1,1),120))
     poly(web,[(57.8,259),(58,259),(62.1,263.1),(57.8,263.1)])
     rib=pad(web,'Stiffener','托台肋',99)
-    clips=[spring(j) for j in range(4)]
-    m=fuse('WithShelf','理线台与四个卡扣',m,ledge,rib,*clips)
-    if RX:m=cut('UpperReturn','双线回折 · 上让位',m,win('SpineUpperWindow','上中梁及线台让位',True))
-    done(m,'05_Upper_spine','05  上中梁 · 线架',core,rim,15,changed=RX)
-    done(supply(False),'06_PSU_floor','06  电源下托 · SFX',core,orange,12)
-    done(supply(True),'07_PSU_cap','07  电源上压板 · SFX',core,orange,14)
+    clips=[spring_unit((183.1,57.7,z),90) for z in (296,266,236.6)]
+    m=fuse('WithShelf','上中梁 · 理线台与交流线三卡扣',m,ledge,rib,*clips)
+    # Open the entire 86 × 56 GPU window into the adapter notch. Leave the cap rail intact.
+    aperture=profile('ThroughWindow','第三扇贯穿窗 · 右侧敞开','y',74,24,round_rect(-10,271,111,63,8))
+    opening=fuse('AirAndPower','贯穿窗与双弯头让位',win('SpineUpperWindow','上中梁及线台让位',True),aperture)
+    m=cut('UpperReturn','双线回折 · 上让位',m,opening)
+    done(m,'05_Upper_spine','05  上中梁 · 第三扇贯穿窗 / 交流线',core,rim,15,changed=RX)
+    done(supply(False),'06_PSU_floor','06  SFX 下托 · 模组线下穿',core,orange,12)
+    done(supply(True),'07_PSU_cap','07  SFX 上压板 · 三点限位',core,orange,14)
 def case_parts():
     done(housing(19),'08_Lower_V6','08  下壳 · I/O V6',body,shell,19,changed=RX)
-    done(housing(3),'09_Upper_screen','09  上壳 · TURZX',body,shell,3,changed=RX)
+    done(housing(3),'09_Upper_screen','09  上壳 · TURZX · 外向进风',body,shell,3,changed=RX)
     done(io_body(True),'10_IO_A','10  前置 I/O · A',body,dark,6)
     done(io_body(False),'11_IO_B','11  前置 I/O · B',body,dark,7)
     done(shield(),'12_Shield','12  线缆护板',body,plate,8)
     done(screen_plug(),'13_Plug','13  屏幕槽塞 · TURZX',body,rim,18)
     done(housing(20),'A1_Lower_V2','A1  下壳 · I/O v2',options,shell,20,False,RX)
-    done(housing(9),'A2_Upper_plain','A2  上壳 · 无屏',options,shell,9,False,RX)
+    done(housing(9),'A2_Upper_plain','A2  上壳 · 无屏 · 外向进风',options,shell,9,False,RX)
 
 def guide(screen):
     o=duct(screen)
@@ -801,14 +877,10 @@ def test_piece():
         small.append(box('CentreTick','插座中心标记',(-1,4,'Fit.'+field+' - 0.4 mm'),(5,5,.8)))
     return cut('TestGauge','开口定位试尺',h,*small)
 def envelope():
-    # A non-printing clearance model. Published width includes the PCIe fingers.
     refs=[]
     def ref(obj,c,trans=45):
         refgroup.addObject(obj);color(obj,c);obj.ViewObject.Transparency=trans
         refs.append(obj);return obj
-    ref(box('Shroud','显卡散热器包络 · 估算',('Fit.EdgeX','Fit.FanY','Fit.PortPlane'),
-            ('Fit.CardWidth - 13 mm','Fit.CardThickness','Fit.CardLength')),teal,68)
-    ref(box('Fingers','PCIe 金手指区域 · 估算',(113,45.8,89),(13,1.6,86)),brass,30)
     for j,key in enumerate(['FirstSocket','SecondSocket'] if RX else ['FirstSocket']):
         z='Fit.PortPlane + Fit.'+key+' - Fit.PlugWidth / 2'
         if RX:
@@ -828,7 +900,6 @@ def envelope():
     net=pad(blank,'InfillSheet','网片包络 · 打印用原 3MF',.6)
     net.setExpression('Placement.Base.z','Fit.FrameLevel + 10.2 mm')
     ref(net,plate,65)
-    ref(box('PowerUnit','SFX 电源参考 · 100 × 63.5 × 125',(31.8,72,219),(100,63.5,125)),plate,65)
     return refs
 def make(name):
     global d,lower,core,crown,body,refgroup,options
@@ -840,7 +911,7 @@ def make(name):
     body=group('Shell','03  |  壳体与导风板')
     crown=group('Crown','04  |  顶框与上盖')
     options=group('Variants','05  |  替换件 · 单独切换')
-    refgroup=group('Reference','06  |  装配校核体 · 不打印')
+    refgroup=group('Reference','06  |  双 8-pin 弯头与顶盖网片 · 核对用')
     foundation();spines();case_parts()
     done(guide(True),'14_Guide_screen','14  导风板 · TURZX',body,orange,4,True,True)
     done(guide(False),'A3_Guide_plain','A3  导风板 · 无屏',options,orange,21,False,RX)
@@ -875,6 +946,6 @@ def make(name):
     refgroup.Visibility=False
     d.recompute()
     v=Gui.getDocument(d.Name).activeView()
-    v.setCameraOrientation(App.Rotation(V(),V(0,0,1),V(-.68,-1,.48),'ZYX'))
+    v.setCameraOrientation(App.Rotation(V(),V(0,0,1),V(-.54,1,.37),'ZYX'))
     v.fitAll()
     return d

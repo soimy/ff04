@@ -518,7 +518,7 @@ def create():
     view=G.activeDocument().activeView()
     view.setCameraOrientation(A.Rotation(V(0,0,1),V(-1,0,0),V(-.45,-1,-.38),'ZYX'))
     view.fitAll()
-    doc.saveAs(str(CAD/(NAME+'.FCStd')))
+    return doc
 
 def check_assembly():
     case=A.openDocument(str(CASE))
@@ -526,7 +526,8 @@ def check_assembly():
     assert len(items)==18
     A.setActiveDocument(doc.Name)
     housing=doc.addObject('App::DocumentObjectGroup','Chassis')
-    housing.Label='03   |   FF04 双卡型共用机壳    ·    18 件静态参考'
+    housing.Label='03   |   FF04 · SFX 外向进风    ·    18 件静态参考'
+    if XT: housing.Label+='    ·    XT 暂停支持'
     for item in sorted(items,key=lambda i:i.PartID):
         o=add(housing,'Frame'+item.PartID[:2],item.Label,item.Shape,'99afbd',z=0)
         o.ViewObject.Transparency=82
@@ -594,6 +595,7 @@ def run():
     STEP.mkdir(exist_ok=True,parents=True)
     G.showMainWindow()
     create()
+    doc.saveAs(str(CAD/(NAME+'.FCStd')))
     export_step()
     check_assembly()
 

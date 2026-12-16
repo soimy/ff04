@@ -22,4 +22,4 @@ node "$WORK/export.mjs"
 
 [试片](images/gauges.png) · [替换件](images/options.png) · [底座与前面板](images/base.png) · [中梁与电源](images/spine.png) · [顶框与顶盖](images/lid.png)
 
-认件图来自共用机壳的 25 个 FreeCAD 实体，逐件调整视角和显示比例。修改几何或编号后，请同步检查图中的零件和两份 README 的说明。供电图分为[中文](../RX9070/measurements/Power_layout.svg)和[英文](images/power-en.svg)。
+认件图来自 RX 9070 机壳的 25 个 FreeCAD 实体，逐件调整视角和显示比例。修改几何或编号后，请同步检查图中的零件和两份 README 的说明。电源朝向、模组线过孔和上壳格栅见 [SFX 电源与风道](../RX9070/README.md#sfx-电源与风道)。

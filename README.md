@@ -2,11 +2,11 @@
 
 **简体中文** · [English](README.en.md) · [中文装机手册 PDF](docs/FF04-Guide-zh-CN.pdf) · [English PDF](docs/FF04-Guide-en.pdf)
 
-喜欢 FF04 正面露出三把显卡风扇的样子，手里刚好有张 **华硕 PRIME RX 9070 或 9070 XT**？这套机壳可以在 FreeCAD 里改尺寸。先对孔位、试走线，再决定要不要打印整套。
+这套 FreeCAD 机壳按 **华硕 PRIME RX 9070 双 8-pin** 设计。可在打印前显示显卡、电源和主板，核对孔位和走线。**暂不支持 RX 9070 XT**，靠挡板的第三个弯头可能与下中梁或主板冲突。
 
-[下载共用机壳](https://github.com/soimy/ff04/raw/refs/heads/main/RX9070/cad/FF04_PRIME_2x3x_Adaptive.FCStd) · [下载试装包](https://github.com/soimy/ff04/raw/refs/heads/main/RX9070/print/FF04_PRIME_2x3x_Adaptive_Print.zip) · [打开实测单](RX9070/measurements/RX9070_Measure_实测.pdf) · [查看机壳 STEP](RX9070/step/FF04_PRIME_2x3x_Adaptive.step)
+[下载机壳](https://github.com/soimy/ff04/raw/refs/heads/main/RX9070/cad/FF04_PRIME_2x3x_Adaptive.FCStd) · [下载试装包](https://github.com/soimy/ff04/raw/refs/heads/main/RX9070/print/FF04_PRIME_2x3x_Adaptive_Print.zip) · [打开实测单](RX9070/measurements/RX9070_Measure_实测.pdf) · [查看机壳 STEP](RX9070/step/FF04_PRIME_2x3x_Adaptive.step)
 
-![左为装入 PRIME RX 9070 XT 的机箱，中间拆去外壳露出骨架和三个橙色接头，右为显卡本体](RX9070/preview/assembly.png)
+![从左到右为装好 RX 9070 的机箱、露出两个橙色弯头的骨架和显卡本体](RX9070/preview/assembly.png)
 
 *从左到右是整机、拆去外壳的骨架和显卡。橙色块表示接头和线束要占的空间。图为 CAD 渲染，RX 版还要实机试装。*
 
@@ -14,7 +14,7 @@
 
 [Xikii 的 FF04](https://xikii.com/products/xikii-industry-ff04) 围绕 RTX 4080 ProArt 设计。[Qiyun 做了适合 3D 打印的复刻版](https://makerworld.com/en/models/1424388-xikii-ff04-itx)，后来 Audibly Tacit 为自己的 PRIME RTX 5070 Ti 改出了 [FF04MOD BLOCK I](https://makerworld.com/en/models/2377491-ff04mod-block-i)，也分享了[改造经过](https://www.reddit.com/r/3Dprinting/comments/1r0tiik/ff04mod_block_i_my_printable_sff_case_build_for_a/)和[图文装机指南](https://makerworld.bblmw.com/makerworld/model/USf15efbea059c00/design/3b484b90cfe74a45.pdf)。
 
-轮到 RX 9070，问题就来了。卡长了，卡尾固定孔跟着变，原来一个 16-pin 的位置还得容下两到三个 8-pin。直接把 STL 放大会把主板孔距也放大。于是这版把显卡尺寸、孔位和供电开口分开控制，让外壳按需加宽、加深或加高，主板和电源的安装基准留在原位。
+轮到 RX 9070，问题就来了。卡长了，卡尾固定孔跟着变，原来一个 16-pin 的位置还得容下两个 8-pin。直接把 STL 放大会把主板孔距也放大。于是这版把显卡尺寸、孔位和供电开口分开控制，让外壳按需加宽、加深或加高，同时保留主板孔距。
 
 **第一次做，先打 T1、T2、T3。** 这三件小试片能帮你在打印大件之前发现孔位和插头的问题。
 
@@ -28,8 +28,8 @@
 | --- | --- |
 | Mini-ITX 主板 | 170 × 170 mm。找好 CPU 供电、24-pin、前置 USB 和开机针脚的位置，尤其注意散热器下面还能不能插线。 |
 | 下压式 CPU 散热器 | 原作者推荐过 ID-COOLING IS-67-XT。换型号时把风扇、内存和主板散热片一起量。原作示例不能当作本版限高。 |
-| SFX 电源 | 模型按 125 × 100 × 63.5 mm 留位。SFX-L 要另核对。华硕给 [9070 OC](https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rx9070-o16g/techspec/) 和 [9070 XT OC](https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rx9070xt-o16g/techspec/) 的建议分别为 650 W、750 W，按整机配置和可用供电口选。 |
-| 华硕 PRIME 显卡 | 这里的两张 RX 卡标称都是 312 × 130 × 50 mm。普通版要两个 PCIe 8-pin，XT 要三个。选 180° 回折接头时要核对卡扣方向和外宽。 |
+| SFX 电源 | 按 125 × 100 × 63.5 mm 建模。华硕建议 [9070 OC](https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rx9070-o16g/techspec/) 配 650 W 电源，按整机配置和可用接口选。SFX-L 需另行核对。 |
+| 华硕 PRIME RX 9070 OC | 标称 312 × 130 × 50 mm，两个 PCIe 8-pin。选 180° 回折接头时核对卡扣方向和外宽。 |
 | PCIe x16 延长线 | 原作者用 20 cm 双反向 LINKUP AVA5。先核对插座朝向、固定孔和两端高度，给排线留一个平缓的 S 弯。 |
 | 机内电源延长线 | C14 面板座接 C13 低矮插头。试合上壳，插头不能顶住外壳。空间不够就换合适的成品线，别削插头外壳。 |
 | 前置 I/O 和可选屏幕 | 12 mm 瞬时开关、USB-A 和 USB-C 面板线。带屏版另备 3.5 英寸 TURZX 屏、匹配的弯头数据线和主板 USB 接口。 |
@@ -47,43 +47,44 @@
 | 显卡 | 装配核对 | 独立模型 |
 | --- | --- | --- |
 | PRIME RX 9070 OC | [双 8-pin 装配](RX9070/cad/FF04_RX9070_Check.FCStd) · 有实卡读数 | [FreeCAD](RX9070/cad/PRIME_RX9070_O16G.FCStd) · [STEP](RX9070/step/PRIME_RX9070_O16G.step) |
-| PRIME RX 9070 XT OC | [三 8-pin 装配](RX9070/cad/FF04_RX9070XT_Check.FCStd) · 插座和孔位待实测 | [FreeCAD](RX9070/cad/PRIME_RX9070XT_O16G.FCStd) · [STEP](RX9070/step/PRIME_RX9070XT_O16G.step) |
+| PRIME RX 9070 XT OC | **暂停支持** · 第三个弯头存在干涉风险 | [第三个弯头的干涉核对](RX9070/README.md#xt-暂停支持) |
 | PRIME RTX 5070 Ti | [独立的 16-pin 机壳](5070Ti/README.md) | [机壳 STEP 压缩包](5070Ti/FF04_PRIME_5070Ti.step.zip)，只有简化显卡 |
 
-两款 RX 显卡共用一套打印件。下面讲的是 RX 版。5070 Ti 请用单独的模型和[原作者的装配图](https://makerworld.bblmw.com/makerworld/model/USf15efbea059c00/design/3b484b90cfe74a45.pdf#page=29)。
+下面的打印件与装配步骤适用于 RX 9070。5070 Ti 请用单独的模型和[原作者的装配图](https://makerworld.bblmw.com/makerworld/model/USf15efbea059c00/design/3b484b90cfe74a45.pdf#page=29)。
 
 ![按编号排列的 T1 供电尺、T2 视频端试片和 T3 卡尾试片](docs/images/gauges.png)
 
 解压[打印包](RX9070/print/FF04_PRIME_2x3x_Adaptive_Print.zip)，先把 `00_Test` 里的三个文件按 **100%** 打出来。下文的零件图按编号认件，各件单独缩放，别在图上量尺寸。
 
-1. **T1 供电尺。** 短挡边贴显卡原厂挡板内侧安装面 A，长边沿供电侧指向卡尾。普通版对离挡边较远的两个刻口，XT 对三个。再试试弯头和卡扣能否一起穿过窗口。
+1. **T1 供电尺。** 短挡边贴显卡原厂挡板内侧安装面 A，长边沿供电侧指向卡尾。使用离挡边较远的两个刻口，最近的刻口留空。再试试弯头和卡扣能否一起穿过窗口。
 2. **T2 视频端。** 先对齐三个 DP 和一个 HDMI，再看内排四孔、外排两孔。装上常用的显示线，看看插头包胶会不会顶住端板。
 3. **T3 卡尾。** 把三个长孔对准尾端螺孔。孔要同时对上，试片要能平贴。靠拧紧螺钉才能拉到位，就先停下来修孔位。
 
 > 这套固定方式要拆下原厂金属 I/O 挡板。拆之前先记下安装面和螺钉位置。打算保留原挡板的话，端板 02 和底座 01 得另做适配。
 
-## 卡一样长，为什么 XT 更难走线？
+## 在机壳中核对硬件干涉
 
-从挡板内侧 **A** 沿卡长量到每个插座中心。普通版两座实测为 **185.7、205.7 mm**。对照华硕的[普通版侧视图](https://dlcdnwebimgs.asus.com/gain/f5ff7b01-dff3-429f-97b6-95082e282e9a/w1000)和 [XT 侧视图](https://dlcdnwebimgs.asus.com/gain/646b2021-fa91-489a-817d-a79624999f3f/w1000)，XT 多的一座在视频口这头。往前推一个 20 mm 的间距，得到 **165.7 mm**。这是推算值，拿到 XT 先量这一座。
+打开[机壳模型](RX9070/cad/FF04_PRIME_2x3x_Adaptive.FCStd)，选中模型树里的组，按 **空格** 切换显示。先隐藏 03 外壳，再打开 06 双弯头、08 显卡、09 电源、10 主板、11 散热器和 12 电源插头。检查与外壳的间隙时再显示 03。
 
-![以挡板内面 A 为零点的插座位置和 XT 线束绕过下中梁的剖面](RX9070/measurements/Power_layout.svg)
+![从主板侧看上下壳格栅、SFX 进风面、显卡贯穿窗和电源插头](RX9070/preview/hardware.png)
 
-- **先看插头挤不挤。** 单只弯头沿卡长暂按 18.5 mm 算，相邻只剩 1.5 mm。量最宽处，卡扣和凸边也算进去。
-- **再看线从哪里过。** W 是供电侧外罩，B 是背板。模型假设 XT 线束从 W 往里走 18.65 mm 后，能绕到下中梁背面 6.5 mm 宽的通道里。硬壳伸得更远或线太厚时，先改走线或换弯头，别硬压。
+- **双 8-pin。** 从挡板内侧 A 量到两座中心为 185.7、205.7 mm。弯头沿卡长暂按 18.5 mm，两只相隔 1.5 mm。测外伸时用供电侧外罩 W 和背板 B 作基准。
+- **SFX。** 从主板侧看，电源靠左，风扇朝外壳（+Y）。交流口在左（+X），模组口在右（−X）。两端插头暂按伸出 22 mm 估算，请另留线束转弯空间。
+- **CPU。** 在 `Fit` 中按实际主板修改 `CpuX`、`CpuZ` 和 `CoolerHeight`。默认中心为 X=100、Z=115 mm。总高 67 mm 的散热器往挡板方向移 1.5 mm，风扇框就会碰到带屏下壳内沿。
 
 换卡时可对照[实拍照片](RX9070/measurements/photos/)和[实测示例](RX9070/measurements/RX9070_Measure_实测.pdf)，在[空白测量单](RX9070/measurements/RX9070_Measure.pdf)上填自己的读数。表里的预估值只用来找位置。
 
 ## 在 FreeCAD 里改尺寸
 
-1. 打开[共用参数化机壳](RX9070/cad/FF04_PRIME_2x3x_Adaptive.FCStd)，先 **另存为**。文件名带 `Check` 的装配里，机壳是静态副本。
+1. 打开[参数化机壳](RX9070/cad/FF04_PRIME_2x3x_Adaptive.FCStd)，先 **另存为**。文件名带 `Check` 的装配里，机壳是静态副本。
 2. 选模型树最上面的 **00 · Fit**，在属性面板的 **数据 / Data** 页修改。界面可能把 `CardLength` 显示成 `Card Length`。每次改一项，回车后等重算完成。
-3. 在 **04 Derived** 里看 `CaseWidth`、`CaseDepth`、`CaseHeight`。展开 06 组并按空格显示简化显卡、接头或电源，转到侧面看开口。遇到红色错误标记，先撤回刚才的改动。
+3. 在 **04 Derived** 里看 `CaseWidth`、`CaseDepth`、`CaseHeight`。显示 06 组查看弯头与开口。08 组是固定尺寸的显卡快照。遇到红色错误标记，先撤回刚才的改动。
 
 | 想改哪里 | 对应参数和默认值（mm） | 改完看哪里 |
 | --- | --- | --- |
 | 卡长和尾隙 | `CardLength` 312，`TailGap` 1.5 | 顶框高度、15 号加高框和导风板上耳。`Lift` 必须大于零。 |
 | 卡宽和厚度 | `CardWidth` 130，`CardThickness` 50 | 宽度向供电侧展开，厚度向风扇面展开。屏幕和前置接口随前缘移动。 |
-| 供电口 | `FirstSocket` 185.7，`SecondSocket` 205.7，`XTNear` 165.7 | 前两个始终对应普通版的 P1、P2。XT 多出来的一座控制共用窗口近端。 |
+| 供电口 | `FirstSocket` 185.7，`SecondSocket` 205.7 | 对应 P1、P2。`XTNear` 控制窗口近端和试尺刻口。 |
 | 弯头占位 | `PlugWidth` 18.5，`Outboard` 8，`RearOverhang` 14.5 | 依次是沿卡长的宽度、超出 W 和超出 B 的距离。检查接缝和下中梁台阶。 |
 | 安装孔 | `OutsideA`、`OutsideB`、`OutsideY`、`InnerY`、`TopRowY` | 这些是机箱坐标。内排和尾排各孔的 X 位置还要看草图或[实测转换表](RX9070/README.md#从实测单到模型)。 |
 
@@ -93,7 +94,7 @@
 
 机壳最小宽、深为 200 × 150 mm。以默认安装面计算，`Lift = CardLength + TailGap − 304.5`。换短卡算出零或负值时，需要重新设计顶部连接。
 
-> 改 `Fit` 不会改写显卡或装配文件。装配里的 **00 · RX** 用于检查孔位和接头，精细外罩宽厚固定。换另一种卡还得核对金手指、视频口和尾柱。要统一更新两款模型，见[参数源文件](RX9070/source/measurements.py)和[重建步骤](RX9070/README.md#重建与检查)。
+> 改 `Fit` 不会改写显卡或装配文件。装配里的 **00 · RX** 用于检查孔位和接头，精细外罩宽厚固定。换另一种卡还得核对金手指、视频口和尾柱。要同步更新机壳和显卡，见[参数源文件](RX9070/source/measurements.py)和[重建步骤](RX9070/README.md#重建与检查)。
 
 ## 导出 STL 和选择打印件
 
@@ -144,15 +145,15 @@
 
 ### 先看看电源插头会不会顶壳
 
-1. **05 上中梁和 06 电源下托。** 让 05 的齿和 04 交错咬合，再对齐 06 的定位孔。下托的开窗和两个限位角围住电源底面。空放一次 SFX 电源，确认接口朝向和插头高度，再固定支架。
-2. **布线和放电源。** 机内延长线顺着中梁的线夹走，末端留一点松量。把显卡供电线引到侧窗，避开螺孔和风扇。按原作布局，电源风扇朝中梁。只用与该电源匹配的模组线。
+1. **05 上中梁和 06 电源下托。** 让 05 的齿和 04 交错咬合，再对齐 06 的定位孔。从主板侧看，把电源放进左侧两个限位角之间，风扇朝上壳背面。试插交流弯头，确认不顶壳再固定。
+2. **布线和放电源。** 交流延长线沿左侧三个线夹走，插头处留一点松量。右侧模组线从下托开口穿下，避开显卡贯穿窗。把显卡供电线引到侧窗。只用与该电源匹配的模组线。
 
 ### 导风板先装，显卡最后插
 
 3. **14 导风板或 A3。** 下耳先对准底部固定点，上耳朝顶框。带屏版的 14 给屏幕背面让了位置。先看它能否贴平，别把屏幕线压在下耳底下。
 4. **09 上壳或 A2。** 带屏版先把屏幕滑入侧槽，接好 USB 线，再装 **13 槽塞**。无屏版跳过这一步。对齐上下壳的定位榫，两边一起往下落。接缝一边高，多半要退出来查线。
 5. **07 电源上压板。** 限位角朝电源，定位耳落进上壳凹位，再固定顶部和中梁侧的连接点。电源应坐稳，插头不受挤压。
-6. **显卡。** 托住卡，拆下原厂挡板，让视频端对准 02，金手指正对转接槽。插稳后再收紧转接板螺钉。端板六孔先对正、再逐步拧紧。接好每个 8-pin，确认卡扣到位，尤其检查 XT 靠视频端的那束线。
+6. **显卡。** 托住卡，拆下原厂挡板，让视频端对准 02，金手指正对转接槽。插稳后再收紧转接板螺钉。端板六孔先对正、再逐步拧紧。接好两个 8-pin，确认卡扣到位，检查线束与托架的间隙。
 
 装到这里如果显卡歪了，先回头看转接槽高度和端板。别指望靠顶框把它拉直。[原作第 39–46 页](https://makerworld.bblmw.com/makerworld/model/USf15efbea059c00/design/3b484b90cfe74a45.pdf#page=39)可对照结构，供电部分按自己的显卡来。
 
@@ -173,7 +174,7 @@
 
 ### 哪些地方已经核对过
 
-现有[数字装配报告](RX9070/checks/)覆盖两款 RX 卡、9 个安装孔和 25 个 STL。按图里的走线路径，模型没有发现显卡与机壳的实体干涉。实际装入路径、插头包胶、螺纹、打印公差和散热仍要靠实机确认。
+[数字装配报告](RX9070/checks/)覆盖 RX 9070、9 个安装孔和 25 个 STL。默认位置下，显卡、双弯头和新增硬件简模与机壳未发现实体干涉。实际插入路径、插头包胶、螺纹、打印公差和散热仍需实机确认。
 
 [原作文件获取方法](original/README.md) · [RX 技术说明](RX9070/README.md) · [维护指南](AGENTS.md) · [MIT 许可](LICENSE)
 

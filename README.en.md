@@ -2,11 +2,11 @@
 
 [简体中文](README.md) · **English** · [English build guide (PDF)](docs/FF04-Guide-en.pdf) · [中文手册 PDF](docs/FF04-Guide-zh-CN.pdf)
 
-Have an **ASUS PRIME RX 9070 or 9070 XT** and like the FF04’s exposed fans? This parametric FreeCAD model lets you resize the case, line up the mounts and check cable routing before you commit to a full print.
+This FreeCAD case fits the **ASUS PRIME RX 9070 with two 8-pin sockets** in the digital assembly. **RX 9070 XT support is on hold.** The third adapter near the I/O bracket may foul the lower spine or the motherboard.
 
 [Download the case](https://github.com/soimy/ff04/raw/refs/heads/main/RX9070/cad/FF04_PRIME_2x3x_Adaptive.FCStd) · [Get the print pack](https://github.com/soimy/ff04/raw/refs/heads/main/RX9070/print/FF04_PRIME_2x3x_Adaptive_Print.zip) · [Measured dimensions](RX9070/measurements/RX9070_Measure_实测.pdf) · [Case STEP](RX9070/step/FF04_PRIME_2x3x_Adaptive.step)
 
-![The complete case, the exposed frame with three orange power adapters, and the PRIME RX 9070 XT on its own](RX9070/preview/assembly.png)
+![Complete case, bare frame with two orange power adapters, and the PRIME RX 9070](RX9070/preview/assembly.png)
 
 *Left to right, the case, the frame with the shell removed, and the card. Orange blocks on the GPU show the space reserved for power adapters and wiring. This is a CAD render. The RX build still needs a physical test fit.*
 
@@ -14,7 +14,7 @@ Have an **ASUS PRIME RX 9070 or 9070 XT** and like the FF04’s exposed fans? Th
 
 [Xikii designed the FF04](https://xikii.com/products/xikii-industry-ff04) around the RTX 4080 ProArt. [Qiyun recreated it for 3D printing](https://makerworld.com/en/models/1424388-xikii-ff04-itx). Audibly Tacit then built [FF04MOD BLOCK I](https://makerworld.com/en/models/2377491-ff04mod-block-i) for a PRIME RTX 5070 Ti and shared both the [story behind the mod](https://www.reddit.com/r/3Dprinting/comments/1r0tiik/ff04mod_block_i_my_printable_sff_case_build_for_a/) and an [illustrated build guide](https://makerworld.bblmw.com/makerworld/model/USf15efbea059c00/design/3b484b90cfe74a45.pdf).
 
-The RX 9070 is longer, its mounting points differ, and two or three 8-pin plugs have to fit where a single 16-pin plug used to go. Scaling an STL would move the motherboard holes, too. Here you can adjust the shell, mounting points and power cutout separately while keeping the motherboard and PSU in place.
+The RX 9070 is longer, its mounting points differ, and two 8-pin plugs have to fit where a single 16-pin plug used to go. Scaling an STL would move the motherboard holes, too. Here you can adjust the shell, mounting points and power cutout separately while preserving the motherboard mounting pattern.
 
 **Print T1, T2 and T3 first.** These three small gauges catch mounting and plug clearance problems early.
 
@@ -28,8 +28,8 @@ The GPU and motherboard sit back to back, with the display outputs facing down a
 | --- | --- |
 | Mini-ITX motherboard | 170 × 170 mm. Find the CPU power, 24-pin, USB and front-panel headers. Can you reach them once the cooler is on? |
 | Low-profile, top-down CPU cooler | Audibly Tacit suggests the ID-COOLING IS-67-XT. Check the fan, RAM and board heatsinks together. The example doesn’t establish a maximum cooler height for this version. |
-| SFX power supply | The model allows 125 × 100 × 63.5 mm. Check SFX-L separately. ASUS recommends 650 W for the [9070 OC](https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rx9070-o16g/techspec/) and 750 W for the [9070 XT OC](https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rx9070xt-o16g/techspec/). Size yours for the whole system and check available connectors. |
-| ASUS PRIME graphics card | Both RX cards are listed at 312 × 130 × 50 mm. The 9070 takes two PCIe 8-pin plugs, the XT three. Check the width and latch orientation of the 180° adapters. |
+| SFX power supply | The model allows 125 × 100 × 63.5 mm. ASUS recommends 650 W for the [9070 OC](https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rx9070-o16g/techspec/). Check system power and available ports. Check SFX-L separately. |
+| ASUS PRIME RX 9070 OC | 312 × 130 × 50 mm with two PCIe 8-pin sockets. Check the width and latch orientation of the 180° adapters. |
 | PCIe x16 riser | The original build used a 20 cm LINKUP AVA5 double-reverse riser. Match socket direction, screw spacing and height. Allow a gentle S-bend. |
 | Internal AC extension | A panel-mount C14 inlet and a low-profile C13 plug. Try the upper shell with the plug seated. If it fouls, choose a different cable. Leave the plug casing intact. |
 | Front I/O and optional display | A 12 mm momentary switch and panel-mount USB-A and USB-C leads. The screen version adds a 3.5-inch TURZX display, a matching angled data cable and a USB header. |
@@ -47,43 +47,44 @@ Use **Code → Download ZIP** on GitHub for everything, or pick a model below. O
 | Card | Check the fit | Standalone model |
 | --- | --- | --- |
 | PRIME RX 9070 OC | [Two 8-pin sockets](RX9070/cad/FF04_RX9070_Check.FCStd) · measured on a real card | [FreeCAD](RX9070/cad/PRIME_RX9070_O16G.FCStd) · [STEP](RX9070/step/PRIME_RX9070_O16G.step) |
-| PRIME RX 9070 XT OC | [Three 8-pin sockets](RX9070/cad/FF04_RX9070XT_Check.FCStd) · sockets and mounts need confirmation | [FreeCAD](RX9070/cad/PRIME_RX9070XT_O16G.FCStd) · [STEP](RX9070/step/PRIME_RX9070XT_O16G.step) |
+| PRIME RX 9070 XT OC | **Support on hold** · third adapter may interfere | [Third-adapter clearance check](RX9070/README.md#xt-暂停支持) |
 | PRIME RTX 5070 Ti | [Separate 16-pin case](5070Ti/README.md) | [Case STEP archive](5070Ti/FF04_PRIME_5070Ti.step.zip) · simplified GPU in FreeCAD only |
 
-Both RX cards use the same print set. The steps below cover the RX case. For the 5070 Ti, use its own model and the [original assembly drawings](https://makerworld.bblmw.com/makerworld/model/USf15efbea059c00/design/3b484b90cfe74a45.pdf#page=29).
+The print set and the steps below cover the RX 9070. For the 5070 Ti, use its own model and the [original assembly drawings](https://makerworld.bblmw.com/makerworld/model/USf15efbea059c00/design/3b484b90cfe74a45.pdf#page=29).
 
 ![T1 power gauge, T2 display-end template and T3 tail template](docs/images/gauges.png)
 
 Unzip the [print pack](RX9070/print/FF04_PRIME_2x3x_Adaptive_Print.zip). Print the three pieces in `00_Test` at **100%**. The pictures identify parts by number. Each view is scaled separately.
 
-1. **T1 · Power.** Seat the short lip against the inside mounting face of the factory I/O bracket, marked A. Run the long edge along the power side. Use the two marks farthest from the lip for the 9070, all three for the XT. Try the plugs with their latches in place.
+1. **T1 · Power.** Seat the short lip against the inside mounting face of the factory I/O bracket, marked A. Run the long edge along the power side. Use the two marks farthest from the lip and ignore the old mark nearest the lip. Try the plugs with their latches in place.
 2. **T2 · Display end.** Align the three DisplayPorts and HDMI first, then check the four inner and two outer holes. Try your actual display cable. The moulded grip needs to clear the plate too.
 3. **T3 · Tail.** All three slots should line up while the template lies flat. If it takes a screw to pull the template into place, revisit the hole positions.
 
 > This mount requires removing the factory metal I/O bracket. Record its mounting face and screw locations first. Keeping the bracket means redesigning plate 02 and base 01.
 
-## Why the extra socket matters
+## Check hardware clearance in the case
 
-Measure from the inside face of the bracket **A** along the card to each socket centre. The 9070 measured **185.7 and 205.7 mm**. Compare ASUS’s [9070 side view](https://dlcdnwebimgs.asus.com/gain/f5ff7b01-dff3-429f-97b6-95082e282e9a/w1000) with the [XT side view](https://dlcdnwebimgs.asus.com/gain/646b2021-fa91-489a-817d-a79624999f3f/w1000). The XT adds a socket at the display end. Moving one 20 mm pitch towards that end gives **165.7 mm**. Check this estimate first on a real XT.
+Open the [case model](RX9070/cad/FF04_PRIME_2x3x_Adaptive.FCStd). Select a group and press **Space** to toggle it. Hide shell 03, then show 06 adapters, 08 GPU, 09 PSU, 10 board, 11 cooler and 12 PSU plugs. Show 03 again to check shell clearance.
 
-![Socket centres measured from face A and a section through the proposed XT cable route](docs/images/power-en.svg)
+![Motherboard-side grilles, PSU intake, GPU pass-through window and plug clearance](RX9070/preview/hardware.png)
 
-- **Will the plugs fit side by side?** At an assumed width of 18.5 mm each, there’s only 1.5 mm between them. Measure across the widest point, including the latch and any lip.
-- **Can the cable turn in time?** W is the power-side edge of the shroud and B is the backplate. The XT model assumes the cable can turn behind the lower spine 18.65 mm in from W and fit a 6.5 mm channel. If the rigid housing reaches farther or the bundle is thicker, try another route or adapter.
+- **Power.** The two sockets measure 185.7 and 205.7 mm from the bracket face A. Two 18.5 mm adapters leave 1.5 mm between them. Check protrusion past the shroud edge W and backplate B.
+- **SFX.** Viewed from the board side, the PSU sits on the left. Its fan faces out (+Y), AC inlet left (+X) and modular sockets right (−X). The model allows 22 mm for each plug. Check cable bends separately.
+- **CPU.** Set `CpuX`, `CpuZ` and `CoolerHeight` in `Fit`. Moving the 67 mm cooler 1.5 mm towards the I/O bracket from X=100, Z=115 mm puts the fan frame into the lower lip of the screen shell.
 
 Use the [photos](RX9070/measurements/photos/) and [completed sheet](RX9070/measurements/RX9070_Measure_实测.pdf) to locate the measuring points on the [blank worksheet](RX9070/measurements/RX9070_Measure.pdf). The sheets have Chinese captions. Use the lettered marks and enter your own readings rather than copying the estimates.
 
 ## Size the case in FreeCAD
 
-1. Open the [shared case](RX9070/cad/FF04_PRIME_2x3x_Adaptive.FCStd) and **Save As** a working copy. The case in a file named `Check` is a snapshot.
+1. Open the [case](RX9070/cad/FF04_PRIME_2x3x_Adaptive.FCStd) and **Save As** a working copy. The case in a file named `Check` is a snapshot.
 2. Select **00 · Fit** at the top of the tree. Edit the **Data** tab in the property panel. FreeCAD may display `CardLength` as `Card Length`. Change one value at a time, press Enter and let it recompute.
-3. Under **04 Derived**, read `CaseWidth`, `CaseDepth` and `CaseHeight`. Expand group 06 and press Space on a reference object to show the GPU, plugs or PSU. Inspect the opening from the side. Undo the last change if a red error marker appears.
+3. Under **04 Derived**, read `CaseWidth`, `CaseDepth` and `CaseHeight`. Show group 06 to inspect the plugs. The card in 08 is a fixed snapshot. Undo your last change if a red error marker appears.
 
 | Adjustment | Properties and defaults in mm | What moves |
 | --- | --- | --- |
 | Length and tail clearance | `CardLength` 312, `TailGap` 1.5 | Top frame, spacer 15 and the upper tab on the air guide. Keep `Lift` positive. |
 | Width and thickness | `CardWidth` 130, `CardThickness` 50 | The shell grows towards the power side and fan face. The display and I/O follow the front edge. |
-| Socket centres | `FirstSocket` 185.7, `SecondSocket` 205.7, `XTNear` 165.7 | P1 and P2 always refer to the 9070 pair. The extra XT socket sets the near edge of the opening. |
+| Socket centres | `FirstSocket` 185.7, `SecondSocket` 205.7 | P1 and P2. `XTNear` preserves the existing opening and gauge mark. |
 | Adapter clearance | `PlugWidth` 18.5, `Outboard` 8, `RearOverhang` 14.5 | Width along the card, projection beyond W and projection beyond B. Check the seam and stepped cut in the spine. |
 | Mounting holes | `OutsideA`, `OutsideB`, `OutsideY`, `InnerY`, `TopRowY` | These use case coordinates. For individual inner and tail X positions, see the sketches or [coordinate conversion](RX9070/source/measurements.py). |
 
@@ -144,15 +145,15 @@ See [pages 20–38 of the original guide](https://makerworld.bblmw.com/makerworl
 
 ### Check the PSU plug first
 
-1. **05 · Upper spine and 06 · PSU tray.** Interlock the teeth of 05 and 04, then align the locating holes on 06. The tray opening and two stops cradle the PSU. Try the SFX unit in place to check connector direction and plug height before fastening.
-2. **Cables and PSU.** Follow the spine clips with the internal AC extension, leaving slack at the plug. Bring the GPU leads to the side opening, clear of screw holes and fans. The PSU fan faces the spine in the original layout. Use modular cables matched to your exact PSU.
+1. **05 · Upper spine and 06 · PSU tray.** Interlock the teeth of 05 and 04, then align the locating holes on 06. From the board side, seat the PSU between the two stops on the left. Face the fan toward the shell. Check the AC plug against the shell before fastening.
+2. **Cables and PSU.** Route the AC extension through the three left clips. Leave slack at the plug. Feed the modular leads down through the right tray opening, clear of the GPU vent. Run GPU power to the side cutout. Use cables matched to your PSU.
 
 ### Fit the air guide before the card
 
 3. **14 · Air guide or A3.** Line up the bottom tab first, upper tab towards the top frame. The relief in 14 clears the display. Check that the guide sits flat and the screen cable isn’t trapped under the tab.
 4. **09 · Upper shell or A2.** For the screen version, slide the display into the side slot, connect USB and fit **slot plug 13**. Skip these steps with A2. Align the tabs and lower both sides evenly. If the seam stays high on one side, back off and check for trapped cables.
 5. **07 · PSU clamp.** Face the stops towards the PSU. Seat the tabs in the shell recesses, then fasten the top and spine-side mounts. Check that the PSU stays put without pressure on its plug.
-6. **Graphics card.** Support the card and remove the factory bracket. Align the display end with 02 and the PCIe edge with the riser. Seat the card before tightening the riser screws. Line up all six end mounts and tighten gradually. Seat every 8-pin plug, check each latch and look closely at the XT lead nearest the ports.
+6. **Graphics card.** Support the card and remove the factory bracket. Align the display end with 02 and the PCIe edge with the riser. Seat the card before tightening the riser screws. Line up all six end mounts and tighten gradually. Seat both 8-pin plugs, check the latches and keep the leads clear of the bracket.
 
 If the card sits crooked, check riser height and the end plate. Don’t pull it straight with the top frame. [Pages 39–46 of the original guide](https://makerworld.bblmw.com/makerworld/model/USf15efbea059c00/design/3b484b90cfe74a45.pdf#page=39) show the structure. Follow the power requirements for your GPU.
 
@@ -173,7 +174,7 @@ If the card sits crooked, check riser height and the end plate. Don’t pull it 
 
 ### What’s been tested
 
-The [CAD and mesh reports](RX9070/checks/) cover both RX cards, nine mounting holes and 25 STLs. The checks found no GPU-to-case clashes with the illustrated routing. Insertion clearance, plug overmoulds, threads, print tolerances and temperatures still need a physical build.
+The [CAD and mesh reports](RX9070/checks/) cover the RX 9070, nine mounting holes and 25 STLs. The GPU, adapters and hardware references clear the case at the default positions. Check insertion paths, plug housings, threads, print tolerances and temperatures on a physical build.
 
 [Upstream files](original/README.md) · [RX technical notes](RX9070/README.md) · [Maintainer notes](AGENTS.md) · [MIT license](LICENSE)
 

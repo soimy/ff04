@@ -1,8 +1,8 @@
-"""Use the original FF04 Adaptive print transforms, with shared 2/3 socket geometry."""
+"""Use the original FF04 Adaptive print transforms, for the two-socket RX 9070."""
 from pathlib import Path
 import sys, json, zipfile
-from measurements import COMMON
 
+from measurements import COMMON
 from ff04_paths import PRINT, CHECKS
 import print_mesh as utils
 
@@ -23,10 +23,10 @@ for item in rows:
     q,info=utils.printable(m,key,item['source'],sub,staging)
     prints[key]=utils.as_solid(q)
     files.append(dict(id=key,**info))
-for path in sorted(work.glob('REF_*.stl')):
-    raw[path.stem]=prints[path.stem]=utils.as_solid(utils.tm.load_mesh(path))
-refs=[k for k in raw if k.startswith('REF_')]
-assert len(files)==25 and len(main)==18 and len(refs)==7
+refs=['REF_'+name for name in ('TwinPlug','TwinPlug001','InfillSheet','PowerUnit','Shroud','Fingers')]
+for key in refs:
+    raw[key]=prints[key]=utils.as_solid(utils.tm.load_mesh(work/(key+'.stl')))
+assert len(files)==25 and len(main)==18
 plain=[k for k in main if k[:2] not in ['08','09','13','14']]+[k for k in raw if k[:2] in ['A1','A2','A3']]
 for panel,keys in [('screen',main),('plain',plain)]:
     for lid in ['vent','solid']:
@@ -44,11 +44,13 @@ PRINT.mkdir(parents=True,exist_ok=True)
 with zipfile.ZipFile(PRINT/(COMMON+'_Print.zip'),'w',zipfile.ZIP_DEFLATED) as z:
     for row in files:
         z.write(staging/row['file'],row['file'])
-    z.writestr('README.txt',"""FF04 PRIME RX 9070 / RX 9070 XT   ·   共用试装版   ·   mm
-先打印 00_Test 的 T1、T2、T3。拆原厂挡板。T1 短挡边贴视频端安装面，三个标记从近到远为 165.7、185.7、205.7。双口卡对后两处，XT 对三处。
-RX 9070 双口与安装基准已按实测校正。XT 最近插座距接口端 165.7 由官方图推算，XT 孔位按普通版借用，请先核实。转接头沿卡长宽度按 18.5，尚未实测。XT 靠近接口端的线须绕过下中梁主板固定孔。若弯头过长或线束太厚，请勿强压。
+    z.writestr('README.txt',"""FF04 PRIME RX 9070 · 双 8-pin · SFX 外向进风 · mm
+从主板侧看，电源靠左，风扇朝外，模组口在右，交流输入在左。05、06、07 和上壳 09（无屏选 A2）应成套使用。
+交流延长线沿左侧三个卡扣走，模组线从下托开口引出，避开显卡贯穿窗。两端插头暂按伸出 22 mm 估算，请核对实物。
+先打印 00_Test 的 T1、T2、T3。拆原厂挡板。T1 短挡边贴视频端安装面，使用离挡边较远的两个刻口（185.7、205.7）。最近的刻口留空。单只转接头沿卡长宽度暂按 18.5，请实测。
+暂不支持 RX 9070 XT。靠挡板的第三只弯头及线束可能干涉下中梁和 Mini-ITX 主板。打印前请在机壳 FCStd 中按空格显示 06、08 至 12 组，按实际主板复核 CPU 位置和散热器高度。
 带屏通风版使用 01_Main 中的 01 至 18 各一件，并另备 19 网片。公开包不含原作网片。无屏版用 A1、A2、A3 替换 08、09、14 并省去 13。封闭顶盖用 A4 替换 17、18、19。
-与旧版的底座、端板、中梁、上下壳、顶框和试片不要混用。打印前检查平台尺寸、支撑和螺纹。实际安装顺序见 FF04 原指南。
+打印前检查平台尺寸、支撑和螺纹。电源方向与原作不同，装机顺序见仓库 README。
 19 网片请从原作下载 Case Top Cover Mesh Ver 2 3mf.3mf，按原作说明切片。
 FF04MOD BLOCK I · Audibly Tacit，基于 Qiyun 的 FF04 复刻
 https://makerworld.com/en/models/2377491-ff04mod-block-i
