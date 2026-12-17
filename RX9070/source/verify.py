@@ -153,6 +153,7 @@ for doc in [d,e]:
         # Moving the hole pattern back to the previous revision must fail on five slots.
         assert [i for i,o in enumerate(e.Probes.Group) if
             o.Shape.common((e.Frame02 if i<6 else e.Frame16).Shape).Volume>1e-5]==[4,5,6,7,8]
+rep['adapter_case']['compatible']=not rep['adapter_case']['overlaps']
 rep['shroud_test']='PASS: closed end panels, open I/O bay, both bevels and editable boss clearances'
 rep['pcie_skirt_test']='PASS: solid web, four full-length ribs, two open windows and three supports'
 rep['edit_test']='PASS in both FCStd files; changes discarded'
@@ -160,6 +161,11 @@ CHECKS.mkdir(parents=True,exist_ok=True)
 (CHECKS/('checks_XT.json' if xt else 'checks.json')).write_text(json.dumps(rep,ensure_ascii=False,indent=2)+'\n')
 assert all(row['clear'] for row in rep['gauge_vs_plate'])
 assert all(row['volume']<1e-5 for row in rep['video_vs_plate'])
-for k in ('gpu_case','adapter_gpu','adjacent_adapters','gpu_components','adapter_case'):
+# The unsupported third lead crosses both restored shell lips. Require these
+# exact hit pairs on XT and an entirely clear two-plug assembly on RX 9070.
+hits=rep['adapter_case']['overlaps']
+assert sorted(row['parts'] for row in hits)==([['Lead','Frame08'],['Lead','Frame09']] if xt else []),hits
+assert rep['margins']['NearMargin']==(-18 if xt else 2) and rep['margins']['FarMargin']==2
+for k in ('gpu_case','adapter_gpu','adjacent_adapters','gpu_components'):
     assert not rep[k]['overlaps'],(k,rep[k]['overlaps'])
-print('PASS',model,flush=True)
+print('PASS: expected third-lead interference' if xt else 'PASS',model,flush=True)

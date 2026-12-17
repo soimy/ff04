@@ -9,7 +9,7 @@ import Import, Sketcher, PartDesign
 from pathlib import Path
 import math as m, os, traceback, sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from measurements import COMMON, RX, XT_NEAR, PLUG_WIDTH
+from measurements import COMMON, RX, XT_NEAR, PLUG_WIDTH, WINDOW_LOW, WINDOW_HIGH
 
 from ff04_paths import CAD, STEP
 CASE = CAD / (COMMON+'.FCStd')
@@ -134,8 +134,8 @@ def controls():
         ('TailToSlot','TopRowY - 40.5 mm','卡尾孔排相对共用顶框长孔的横向偏差'),
         ('OuterAToSlot','OutsideA - 39 mm','接口外排第一孔相对端板长孔横向偏差'),
         ('OuterBToSlot','OutsideB - 81 mm','接口外排第二孔相对端板长孔横向偏差'),
-        ('NearMargin','SeatZ + '+SOCKETS[0]+' - PlugWidth / 2 - 194.95 mm','插头至共用侧窗近端的距离'),
-        ('FarMargin','271 mm - SeatZ - SecondSocket - PlugWidth / 2','插头至共用侧窗远端的距离'),
+        ('NearMargin','SeatZ + '+SOCKETS[0]+f' - PlugWidth / 2 - {WINDOW_LOW:g} mm','插头至共用侧窗近端的距离'),
+        ('FarMargin',f'{WINDOW_HIGH:g} mm - SeatZ - SecondSocket - PlugWidth / 2','插头至共用侧窗远端的距离'),
         ('PlugGap','SecondSocket - FirstSocket - PlugWidth','P1、P2 插头之间的净距')]:
         rx.addProperty('App::PropertyDistance',key,'06  共用 FF04  |  偏差与余量',tip)
         rx.setExpression(key,formula)

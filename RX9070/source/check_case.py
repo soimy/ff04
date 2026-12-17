@@ -56,10 +56,44 @@ assert len(card.Adapters.Group)==2 and not d.getObject('XTEnvelope')
 for cable,ref in zip(card.Adapters.Group,[d.TwinPlug,d.TwinPlug001]):
     assert abs(cable.Shape.Volume-ref.Shape.Volume)<1e-5
     assert (cable.Shape.Solids[0].CenterOfMass-ref.Shape.Solids[0].CenterOfMass).Length<1e-5
-r['fit_mm']={k:round(getattr(d.Fit,k).Value,4) for k in ['StartZ','EndZ','Span','SeamY','ReturnY','XTNear','FirstSocket','SecondSocket','Pitch','Outboard','RearOverhang','PlugWidth','TabX','TabZ','CaseWidth','CaseDepth','CaseHeight']}
+r['fit_mm']={k:round(getattr(d.Fit,k).Value,4) for k in ['StartZ','EndZ','Span','EndMargin','ReturnY','SpineStartZ','SpineEndZ','XTNear','FirstSocket','SecondSocket','Pitch','Outboard','RearOverhang','PlugWidth','TabX','TabZ','CaseWidth','CaseDepth','CaseHeight']}
 def bounds(shape):
     bb=shape.BoundBox
     return [round(v,4) for v in (bb.XMin,bb.YMin,bb.ZMin,bb.XMax,bb.YMax,bb.ZMax)]
+
+def check_side_window():
+    # Measure the finished walls, not just the dimensions of the cutting tools.
+    p1,p2=[o.Shape.BoundBox for o in [d.TwinPlug,d.TwinPlug001]]
+    clearance=d.Fit.EndMargin.Value
+    start,end=p1.ZMin-clearance,p2.ZMax+clearance
+    rear=max(p1.YMax,p2.YMax)+clearance
+    x,skin=d.Fit.LeftX.Value,d.Fit.Skin.Value
+    def solid(o,y,z,width,height):
+        assert near(overlap(o,x,y,z,skin,width,height),skin*width*height),(o.Name,y,z)
+    for ext in ['', '001']:
+        low=d.getObject('BottomHoles'+ext)
+        high=d.getObject('TwinSocketNotch'+ext)
+        slot=d.getObject('LeftReturn'+ext).Shape.BoundBox
+        assert near(slot.ZMin,max(270,end+5)) and near(slot.ZMax,333.25)
+        assert near(slot.YMin,63.95) and near(slot.YMax,74.25)
+        assert near(overlap(high,x,52,start,10-x,rear-52,end-start),0)
+        solid(low,52,195,14,14)
+        solid(high,52,209,14,start-209)
+        solid(high,rear,start,1,end-start)
+        solid(high,52,end,22,slot.ZMin-end)
+        assert near(overlap(high,x,65,slot.ZMin+5,skin,8,slot.ZLength-10),0)
+        for plug in (d.TwinPlug,d.TwinPlug001):
+            assert near(high.Shape.distToShape(plug.Shape)[0],clearance)
+    for edge,z in [(d.GaugeLow,start),(d.GaugeHigh,end)]:
+        bb=edge.Shape.BoundBox
+        assert near((bb.ZMax if edge==d.GaugeLow else bb.ZMin)+d.Fit.PortPlane.Value,z)
+    return dict(z_mm=[round(start,4),round(end,4)],rear_y_mm=round(rear,4),
+                upper_slot_z_mm=[round(slot.ZMin,4),round(slot.ZMax,4)],
+                web_z_mm=round(slot.ZMin-end,4),clearance_mm=clearance,
+                shells=['08','09','A1','A2'],gauge='T1')
+
+r['power_window']=check_side_window()
+assert r['power_window']['z_mm']==[217.95,260.45] and near(d.Fit.ReturnY.Value,67.5)
 
 # App::Part keeps the visible children ready for a single Space toggle.
 hardware=[d.SFX,d.ITX,d.CpuCooler,d.PlugSpace]
@@ -93,7 +127,9 @@ third=xt_case.Adapters.Group[0].Shape
 straight=overlap(d.LowerReturn,14.65,52,third.BoundBox.ZMin,40.35,13.5,third.BoundBox.ZLength)
 stepped=third.common(d.ITXPCB.Shape).Volume
 assert straight>0 and stepped>0
-r['xt_clearance']=dict(supported=False,straight_lower_spine_mm3=round(straight,4),
+xt_shell={k:round(third.common(o.Shape).Volume,4) for k,o in items.items() if k[:2] in ('08','09','A1','A2')}
+assert all(v>0 for v in xt_shell.values())
+r['xt_clearance']=dict(supported=False,third_vs_shell_mm3=xt_shell,straight_lower_spine_mm3=round(straight,4),
                       stepped_ITX_PCB_mm3=round(stepped,4))
 A.closeDocument(xt_case.Name)
 print('Hardware OK',r,flush=True)
@@ -142,17 +178,20 @@ r['alternate_cpu_position']=dict(CpuZ=113.5,CoolerHeight=67,screen_lower_shell_m
 d.Fit.CpuX=102
 d.Fit.CoolerHeight=72
 d.Fit.FirstSocket=185.2
-d.Fit.XTNear=165.2
+d.Fit.XTNear=164.2
+d.Fit.SecondSocket=211.7
+d.Fit.RearOverhang=15.5
 d.Fit.Outboard=9
 d.recompute()
-assert near(d.Fit.StartZ.Value,194.45) and near(d.TwinPlug.Shape.BoundBox.XMin,-13)
+assert near(d.Fit.StartZ.Value,217.45) and near(d.TwinPlug.Shape.BoundBox.XMin,-13)
 assert near(d.TwinPlug.Shape.BoundBox.Center.z,228.7)
 assert bounds(d.CpuCooler.Shape)==[42,73.6,53.5,162,145.6,173.5]
 assert near(d.CpuSocket.Shape.BoundBox.Center.x,102) and near(d.CpuSocket.Shape.BoundBox.Center.z,113.5)
-assert near(d.XTTick.Shape.BoundBox.Center.z,165.2)
+assert near(d.XTTick.Shape.BoundBox.Center.z,164.2)
+assert check_side_window()['web_z_mm']==5
 assert all(len(o.Shape.Solids)==1 and o.Shape.isValid() for o in items.values())
 assert not [o.Name for o in d.Objects if 'Invalid' in o.State]
-r['edit_test']='PASS, changed CpuX, CpuZ, CoolerHeight, FirstSocket, XTNear and Outboard in memory only'
+r['edit_test']='PASS, changed CpuX, CpuZ, CoolerHeight, FirstSocket, SecondSocket, XTNear, RearOverhang and Outboard in memory only'
 CHECKS.mkdir(parents=True,exist_ok=True)
 (CHECKS/'case_checks.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
 print('PASS')

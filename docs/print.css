@@ -34,8 +34,8 @@ th { color:white; background:#143c50; font-weight:600 }
 td:first-child { width:23%; font-weight:600; color:#13364b }
 tr:nth-child(even) td { background:#f1f6f6 }
 #page3 td:first-child { width:26% }
-#page5 td:first-child { width:20% }
-#page5 td:nth-child(2) { width:36% }
+main:has(a[href*="/source/measurements.py"]) td:first-child { width:20% }
+main:has(a[href*="/source/measurements.py"]) td:nth-child(2) { width:36% }
 #page1 p:has(img) { margin-bottom:.22em }
 #page1 p:has(em) { font-size:.82em; margin-top:.28em; color:#4d6472 }
 #page1 em { font-style:normal }
@@ -46,8 +46,8 @@ tr:nth-child(even) td { background:#f1f6f6 }
 nav { border-top:1px solid #89a8b4; display:grid; grid-template-columns:1fr 1fr; gap:.33em 1.15em; margin-top:1.15em; padding-top:.76em; font-size:.8em; font-weight:550 }
 nav a { color:#24485a }
 nav b { display:inline-block; color:#b04b21; margin-right:.8em; font-variant-numeric:tabular-nums }
-#page4 img { border:1px solid #dce7ea }
-#page9 p:last-child { color:#566e7c; font-size:.89em }
+main:has(a[href*="/measurements/photos/"]) img { border:1px solid #dce7ea }
+section:last-child main p:last-child { color:#566e7c; font-size:.89em }
 #page1 p:last-of-type { display:none }
 :lang(zh-CN) main { line-height:1.66 }
 :lang(zh-CN) td { padding-block:.66em }

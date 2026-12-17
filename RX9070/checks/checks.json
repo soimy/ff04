@@ -121,7 +121,8 @@
   },
   "adapter_case": {
     "object_pairs": 36,
-    "overlaps": []
+    "overlaps": [],
+    "compatible": true
   },
   "adapter_gpu": {
     "object_pairs": 112,
@@ -229,8 +230,8 @@
     "TailToSlot": 0.0,
     "OuterAToSlot": 0.0,
     "OuterBToSlot": 0.0,
-    "NearMargin": 25.0,
-    "FarMargin": 12.55,
+    "NearMargin": 2.0,
+    "FarMargin": 2.0,
     "PlugGap": 1.5
   },
   "shroud_test": "PASS: closed end panels, open I/O bay, both bevels and editable boss clearances",

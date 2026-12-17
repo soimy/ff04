@@ -2,7 +2,13 @@
 
 [中文 PDF](FF04-Guide-zh-CN.pdf) · [English PDF](FF04-Guide-en.pdf) · [中文网页版](../README.md) · [English web guide](../README.en.md)
 
-## 如何同步两个 PDF
+## 测量卡图解
+
+[中文操作步骤](../README.md#t1-供电尺找零点) · [English instructions](../README.en.md#t1-set-the-zero-point) · [四页横版速查 PDF](FF04-RX9070-Gauges-zh-CN.pdf)
+
+两份装机手册的第 4–7 页依次说明 T1 找零点、T1 试弯头、T2 视频端和 T3 卡尾。四幅标注图位于 [RX9070/preview](../RX9070/preview/) 下，文件名以 `gauge-` 开头。横版速查 PDF 单独维护，图示、实测尺寸或试片变化时需一并核对。
+
+## 如何同步中英文装机手册
 
 正文直接取自仓库根目录的两份 README。先改 Markdown，再重新导出。装机手册中每个二级标题单独占一页，封面的目录由这些标题自动生成。图里的编号对应打印包中的文件名前缀。
 

@@ -130,7 +130,39 @@
   },
   "adapter_case": {
     "object_pairs": 54,
-    "overlaps": []
+    "overlaps": [
+      {
+        "parts": [
+          "Lead",
+          "Frame08"
+        ],
+        "volume": 1662.609375,
+        "bounds": [
+          -4.0,
+          52.0,
+          199.95,
+          10.0,
+          65.5,
+          209.0
+        ]
+      },
+      {
+        "parts": [
+          "Lead",
+          "Frame09"
+        ],
+        "volume": 1553.3,
+        "bounds": [
+          -4.0,
+          52.0,
+          209.0,
+          10.0,
+          65.5,
+          217.95
+        ]
+      }
+    ],
+    "compatible": false
   },
   "adapter_gpu": {
     "object_pairs": 174,
@@ -238,8 +270,8 @@
     "TailToSlot": 0.0,
     "OuterAToSlot": 0.0,
     "OuterBToSlot": 0.0,
-    "NearMargin": 5.0,
-    "FarMargin": 12.55,
+    "NearMargin": -18.0,
+    "FarMargin": 2.0,
     "PlugGap": 1.5
   },
   "shroud_test": "PASS: closed end panels, open I/O bay, both bevels and editable boss clearances",

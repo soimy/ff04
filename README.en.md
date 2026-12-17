@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English** · [English build guide (PDF)](docs/FF04-Guide-en.pdf) · [中文手册 PDF](docs/FF04-Guide-zh-CN.pdf)
 
-This FreeCAD case fits the **ASUS PRIME RX 9070 with two 8-pin sockets** in the digital assembly. **RX 9070 XT support is on hold.** The third adapter near the I/O bracket may foul the lower spine or the motherboard.
+This FreeCAD case fits the **ASUS PRIME RX 9070 with two 8-pin sockets** in the digital assembly. **RX 9070 XT support is on hold.** The third adapter hits both shell halves and may foul the lower spine or motherboard.
 
 [Download the case](https://github.com/soimy/ff04/raw/refs/heads/main/RX9070/cad/FF04_PRIME_2x3x_Adaptive.FCStd) · [Get the print pack](https://github.com/soimy/ff04/raw/refs/heads/main/RX9070/print/FF04_PRIME_2x3x_Adaptive_Print.zip) · [Measured dimensions](RX9070/measurements/RX9070_Measure_实测.pdf) · [Case STEP](RX9070/step/FF04_PRIME_2x3x_Adaptive.step)
 
@@ -16,9 +16,9 @@ This FreeCAD case fits the **ASUS PRIME RX 9070 with two 8-pin sockets** in the 
 
 The RX 9070 is longer, its mounting points differ, and two 8-pin plugs have to fit where a single 16-pin plug used to go. Scaling an STL would move the motherboard holes, too. Here you can adjust the shell, mounting points and power cutout separately while preserving the motherboard mounting pattern.
 
-**Print T1, T2 and T3 first.** These three small gauges catch mounting and plug clearance problems early.
+**Print T1, T2 and T3 first.** Check the mounting holes and plug clearances before printing the shells.
 
-[Hardware](#what-youll-need) · [Models and gauges](#choose-a-model-and-print-three-gauges) · [Sizing](#size-the-case-in-freecad) · [STL export](#export-stls-and-pick-your-parts) · [Assembly](#base-motherboard-and-front-io)
+[Hardware](#what-youll-need) · [Models and gauges](#choose-a-model-and-print-three-gauges) · [Gauge setup](#t1-set-the-zero-point) · [Sizing](#size-the-case-in-freecad) · [STL export](#export-stls-and-pick-your-parts) · [Assembly](#base-motherboard-and-front-io)
 
 ## What you’ll need
 
@@ -54,13 +54,79 @@ The print set and the steps below cover the RX 9070. For the 5070 Ti, use its ow
 
 ![T1 power gauge, T2 display-end template and T3 tail template](docs/images/gauges.png)
 
-Unzip the [print pack](RX9070/print/FF04_PRIME_2x3x_Adaptive_Print.zip). Print the three pieces in `00_Test` at **100%**. The pictures identify parts by number. Each view is scaled separately.
+Print the three STLs in `00_Test` from the [print pack](RX9070/print/FF04_PRIME_2x3x_Adaptive_Print.zip) at **100%**, or select **plate 15** in the [P1S project](RX9070/print/FF04_PRIME_2x3x_Adaptive_P1S.3mf). Check that the T1 opening measures **42.5 mm**. The older 76.05 mm opening is too wide for this check. You can reuse T2 and T3.
 
-1. **T1 · Power.** Seat the short lip against the inside mounting face of the factory I/O bracket, marked A. Run the long edge along the power side. Use the two marks farthest from the lip and ignore the old mark nearest the lip. Try the plugs with their latches in place.
-2. **T2 · Display end.** Align the three DisplayPorts and HDMI first, then check the four inner and two outer holes. Try your actual display cable. The moulded grip needs to clear the plate too.
-3. **T3 · Tail.** All three slots should line up while the template lies flat. If it takes a screw to pull the template into place, revisit the hole positions.
+- **T1 power gauge**　[Set the zero point](#t1-set-the-zero-point) → [Check the marks and adapters](#t1-check-the-marks-and-adapters)
+- **T2 display end**　[Check four ports and six mounting holes](#t2-check-the-display-end)
+- **T3 tail**　[Check the three mounting bosses](#t3-check-the-tail-mounts)
 
-> This mount requires removing the factory metal I/O bracket. Record its mounting face and screw locations first. Keeping the bracket means redesigning plate 02 and base 01.
+The gauges are orange. Each view has its own scale. Use the labelled dimensions.
+
+> Power down and remove the card. Record the inner face and screw positions of the factory I/O bracket before removing it. Keeping the bracket requires changes to plate 02 and base 01.
+
+## T1 Set the zero point
+
+Check that the gauge printed from `T1_Power_gauge.stl` is straight. **Plane A is where the inside face of the factory I/O bracket meets the mounting bosses.** The short lip cannot reach the bracket. Use a straightedge to extend this plane to the power side.
+
+![T1 follows the power edge towards the tail. Below, a straightedge spans E1 and E2 and the inward face of the lip lines up with plane A](RX9070/preview/gauge-t1-datum.png)
+
+### Check the end view and the side view
+
+1. **Lower left.** With the bracket off, rest the green straightedge against both outer bosses, **E1 and E2**. Extend it past the power side.
+2. **Lower right.** Align the **tail-facing surface** of the orange lip with the face of the straightedge that touches the bosses. Both surfaces should lie on the dashed line A.
+3. **Top.** Hold the lip in place. Keep the gauge parallel to the long edge of the card with its opening facing the two 8-pin sockets.
+
+> If both marks are off in the same direction, check the zero point. The shroud and the outer face of the lip will both give an incorrect reading.
+
+## T1 Check the marks and adapters
+
+Working from A towards the tail, **skip the first mark**, labelled × outside the opening. Align the next two marks with the centres of the plastic 8-pin housings. Find the midpoint between the outer walls of each housing.
+
+![The first mark at 165.7 mm is unused. P1 and P2 are at 185.7 and 205.7 mm. The green shapes at right show the CAD adapter envelopes](RX9070/preview/gauge-t1-power.png)
+
+| Mark | From plane A | Alignment |
+| --- | --- | --- |
+| × | 165.7 mm | Leave unused on the two-socket card |
+| P1 | 185.7 mm | Centre of the socket nearer the display ports |
+| P2 | 205.7 mm | Centre of the socket nearer the tail |
+
+### Fit both 180° adapters together
+
+The sockets are **20 mm** apart, centre to centre. The CAD view on the right uses 18.5 mm per adapter. This leaves 1.5 mm between them and 2 mm at each end of the 42.5 mm opening.
+
+The measured sample is **30.4 × 18 mm**. With 30.4 mm across the card thickness and 18 mm along its length, the pair spans 38 mm. That leaves **2 mm** between adapters and **2.25 mm** at each end. A 14.5 mm overhang past the backplate leaves 2 mm on that side.
+
+> Check that both latches lock, the flanges clear the edges and neither adapter pushes against the other. Include latches and flanges when measuring the widest point.
+
+## T2 Check the display end
+
+Use the template printed from `T2_IO_gauge.stl`. Face the display ports with the bracket removed, **fans up and power edge on the left**. Keep the four rectangular windows at the bottom. Follow the arrow in the left view. Dashed lines connect matching holes.
+
+![T2 approaches the display end. The fitted view labels E1, E2, I1 to I4, three DisplayPorts and HDMI. The round base hole is marked ×](RX9070/preview/gauge-t2-io.png)
+
+### Align the ports first, then check the holes
+
+1. **Line up all four windows.** From left to right you should see three DisplayPorts and one HDMI. Hold the template flat against the end of the card.
+2. **Look for all six hole centres at once.** The two vertical slots line up with E1 and E2 in the outer row. The four horizontal slots line up with I1–I4 in the inner row. The round hole marked × at top right connects to the base.
+3. **Try your display cables.** If a window covers part of a port when the holes line up, check the orientation, hole spacing and port positions.
+
+> T2 is **1.6 mm** thick. The finished plate 02 is **3.5 mm** thick. Test again with 02 fitted and make sure each plug seats fully without the moulded grip catching on the plate.
+
+## T3 Check the tail mounts
+
+Use the template printed from `T3_Tail_gauge.stl`. Face the tail with the **backplate B at the top and the power edge W on the left**. Keep the three slots horizontal, with the longer end margin on the left. Rest the template gently against the three bosses.
+
+![T3 slides onto the three tail bosses. The fitted view shows W and B, the first hole, the full span and the offset from the backplate](RX9070/preview/gauge-t3-tail.png)
+
+**All three hole centres should be visible while the template lies flat.** If one end lifts, check for a reversed or warped template before measuring again.
+
+| Measurement | Reference | Where to measure |
+| --- | --- | --- |
+| W to first centre | 51.7 mm | From the power edge of the shroud to the leftmost hole |
+| First to last centre | 57 mm | The measured span. The model divides it into two equal 28.5 mm pitches. |
+| B to centreline | 10.5 mm | Perpendicular to the outer face of the backplate |
+
+> Do not use screws to pull the template flat. The design leaves **1.5 mm** between the card tail and top frame 16. Check threads, washers and engagement depth on the actual card and preserve the gap when tightening.
 
 ## Check hardware clearance in the case
 
@@ -68,7 +134,7 @@ Open the [case model](RX9070/cad/FF04_PRIME_2x3x_Adaptive.FCStd). Select a group
 
 ![Motherboard-side grilles, PSU intake, GPU pass-through window and plug clearance](RX9070/preview/hardware.png)
 
-- **Power.** The two sockets measure 185.7 and 205.7 mm from the bracket face A. Two 18.5 mm adapters leave 1.5 mm between them. Check protrusion past the shroud edge W and backplate B.
+- **Power.** After the [T1 check](#t1-check-the-marks-and-adapters), measure protrusion past the shroud edge W and backplate B. The sample extends 8 and 14.5 mm respectively. Show the upper shell to check the cutout and the slot above it.
 - **SFX.** Viewed from the board side, the PSU sits on the left. Its fan faces out (+Y), AC inlet left (+X) and modular sockets right (−X). The model allows 22 mm for each plug. Check cable bends separately.
 - **CPU.** Set `CpuX`, `CpuZ` and `CoolerHeight` in `Fit`. Moving the 67 mm cooler 1.5 mm towards the I/O bracket from X=100, Z=115 mm puts the fan frame into the lower lip of the screen shell.
 
@@ -84,7 +150,7 @@ Use the [photos](RX9070/measurements/photos/) and [completed sheet](RX9070/measu
 | --- | --- | --- |
 | Length and tail clearance | `CardLength` 312, `TailGap` 1.5 | Top frame, spacer 15 and the upper tab on the air guide. Keep `Lift` positive. |
 | Width and thickness | `CardWidth` 130, `CardThickness` 50 | The shell grows towards the power side and fan face. The display and I/O follow the front edge. |
-| Socket centres | `FirstSocket` 185.7, `SecondSocket` 205.7 | P1 and P2. `XTNear` preserves the existing opening and gauge mark. |
+| Socket centres | `FirstSocket` 185.7, `SecondSocket` 205.7 | P1 and P2 set the opening. `EndMargin` adds 2 on three sides. `XTNear` only moves the first T1 mark. |
 | Adapter clearance | `PlugWidth` 18.5, `Outboard` 8, `RearOverhang` 14.5 | Width along the card, projection beyond W and projection beyond B. Check the seam and stepped cut in the spine. |
 | Mounting holes | `OutsideA`, `OutsideB`, `OutsideY`, `InnerY`, `TopRowY` | These use case coordinates. For individual inner and tail X positions, see the sketches or [coordinate conversion](RX9070/source/measurements.py). |
 

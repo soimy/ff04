@@ -2,6 +2,7 @@
 import FreeCAD as App, FreeCADGui as Gui, Part, Sketcher, PartDesign
 import json, math
 from ff04_paths import ORIGINAL
+from measurements import SHELL_MARGIN
 
 V=App.Vector
 RX=True
@@ -55,13 +56,16 @@ def settings():
     param('TopRowY',39.5,'卡尾固定孔行，全局 Y；需实测',c)
     if RX:
         param('SecondSocket',206.5,'从同一端面到另一只插座中心',b)
-        param('EndMargin',5,'插头组两端分别增加的装配裕量',b)
+        param('EndMargin',SHELL_MARGIN,'双弯头上下两端及背板侧的开口余量',b)
         param('ReturnY',74.5,'侧壁开口的后缘 Y，向背板后回折',b)
         param('Reach',60.65,'中梁让位终点 X，保留交错齿',b)
         param('Lift',9,'新增顶框高度',e,'FrameLevel - 348 mm')
         param('StartZ',216.25,'共用窗口靠下的边界',e,'PortPlane + FirstSocket - PlugWidth / 2 - EndMargin')
         param('EndZ',264.25,'共用窗口靠上的边界',e,'PortPlane + SecondSocket + PlugWidth / 2 + EndMargin')
         param('Span',48,'共用窗口沿卡长方向的净尺寸',e,'EndZ - StartZ')
+        # Preserve the deeper internal cable route and the opening into the GPU plenum.
+        param('SpineStartZ',194.95,'中梁走线下界',e,'min(194.95 mm; StartZ)')
+        param('SpineEndZ',271,'中梁走线上界，接第三扇贯穿窗',e,'max(271 mm; EndZ)')
         param('Pitch',19.5,'两接头中心距',e,'SecondSocket - FirstSocket')
     param('Skin',4,'左右侧板与背板壁厚，建议 3.5 至 5 mm','05 Case  壳体')
     param('Bore',1.8,'壳体嵌件孔半径','05 Case  壳体')
@@ -166,10 +170,13 @@ def pill(key,label,x,y,z,r,travel,axis='x',h=6):
     return pad(s,key,label,h)
 
 def win(key,label,spine=False):
-    # Keep the seam fastener at Z 209..214, and the first finger at X 78.4.
-    return box(key,label,('Fit.LeftX - 26 mm',23,'Fit.StartZ'),
-               ('Fit.Reach + 26 mm - Fit.LeftX' if spine else '43 mm - Fit.LeftX','Fit.ReturnY - 23 mm',
-                'Fit.Span + 3 mm' if spine else 'Fit.Span'))
+    if spine:
+        return box(key,label,('Fit.LeftX - 26 mm',23,'Fit.SpineStartZ'),
+                   ('Fit.Reach + 26 mm - Fit.LeftX','max(73 mm; Fit.ReturnY) - 23 mm',
+                    'Fit.SpineEndZ + 3 mm - Fit.SpineStartZ'))
+    # The shell already ends at Y=52 next to the GPU. Only notch the return leg.
+    return box(key,label,('Fit.LeftX - 2 mm',51,'Fit.StartZ'),
+               ('19 mm - Fit.LeftX','Fit.ReturnY - 51 mm','Fit.Span'))
 
 # Orthogonal sketch planes in case coordinates. Positive extrusions run along
 # +Z (xy), -Y (xz) and +X (yz), so yz and xz profiles read as front/side views.
@@ -207,26 +214,26 @@ def drilled(key,label,ax,pos,depth,holes,drive_radius=False):
     return pad(s,key,label,depth)
 def pocket(body,key,label,p,size):
     return cut(key,label,body,box(key+'Blank',label+' · 刀具',p,size))
-def driven_profile(key,title,z,height,pts,move_x,move_y,radii=None,holes=()):
+def driven_profile(key,title,z,height,pts,move_x,move_y,radii=None,holes=(),*,axis='z',y_shift='Fit.FrontY'):
     """Move selected profile vertices in the chassis coordinate system.
     Constrain circular centres, radii and radial endpoints, not tessellated edges.
     The inner fasteners and fixed ends have no dependency on the outer envelope.
     """
-    s=plane(key,title,'z',z)
+    s=plane(key,title,axis,z)
     ids=loop(s,pts)
     assert len(ids)==len(pts) and pts[0][-2:]!=pts[-1][-2:],key
     def constrain(g,p,k,val,formula=None):
         q=s.addConstraint(Sketcher.Constraint(k,g,p,float(val)))
         if formula is not None:s.setExpression('Constraints[%d]'%q,formula)
     def delta(u,enabled,basis):
-        return ('%.8f mm + Fit.%s'%(u,basis)) if enabled else None
+        return ('%.8f mm + %s'%(u,basis)) if enabled else None
     for j,(g,pt) in enumerate(zip(ids,pts)):
         if len(pt)==4:
             c=s.getPoint(g,3)
             x,y=round(c.x,5),round(c.y,5)
             rad=round((s.getPoint(g,1)-c).Length,5)
-            dx=delta(x,j in move_x,'LeftX')
-            dy=delta(y,j in move_y,'FrontY')
+            dx=delta(x,j in move_x,'Fit.LeftX')
+            dy=delta(y,j in move_y,y_shift)
             if radii and j in radii:
                 rx,ry=radii[j]
                 dx=(dx or '%g mm'%x)+(' + ' if rx>0 else ' - ')+'(Fit.CornerR - 15 mm)'
@@ -242,8 +249,8 @@ def driven_profile(key,title,z,height,pts,move_x,move_y,radii=None,holes=()):
         elif len(pts[(j+1)%len(pts)])==2:
             # A line ending at an arc is already controlled by the radial constraints.
             x,y=pt
-            constrain(g,2,'DistanceX',x,delta(x,j in move_x,'LeftX'))
-            constrain(g,2,'DistanceY',y,delta(y,j in move_y,'FrontY'))
+            constrain(g,2,'DistanceX',x,delta(x,j in move_x,'Fit.LeftX'))
+            constrain(g,2,'DistanceY',y,delta(y,j in move_y,y_shift))
     if holes:bores(s,holes)
     return pad(s,key,title,height)
 
@@ -453,7 +460,11 @@ def upper_wall(wall,screen):
            *[profile('PostRamp','背板承台','x',x,w,[(146,327),(146,339),(135,339),(135,338)]) for x,w in [(15,12),(155,10)]])
     wall=cut('PowerSeat','电源上托 · 四处安装台阶',wall,
         profile('TrayPockets','支架避让','z',340,10,rect(4.8,66.3,11,18.1),rect(4.8,115.8,11,15.6),rect(184.2,68.8,11,15.6),rect(184.2,115.8,11,15.6)))
-    left_window=profile('LeftReturn','左侧理线窗','x',-1,'18 mm - Fit.LeftX',round_rect(63.95,264.7,10.3,68.55,4.9))
+    # Move only the lower pair of R4.9 arcs. Keep the crown end at Z=333.25
+    # and at least 5 mm of uninterrupted skin above the power opening.
+    left_window=driven_profile('LeftReturn','左侧理线窗',-1,'18 mm - Fit.LeftX',
+        round_rect(63.95,270,10.3,63.25,4.9)[1:],set(),{1,7},axis='x',
+        y_shift='max(0 mm; Fit.EndZ + 5 mm - 270 mm)')
     left_window.Base.setExpression('Placement.Base.x','Fit.LeftX - 1 mm')
     wall=cut('SideTunnels','两侧束线窗',wall,left_window,
         profile('RightReturn','右侧理线窗','x',184,18,round_rect(64,243,10,90,4.95)))

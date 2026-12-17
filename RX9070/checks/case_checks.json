@@ -10,11 +10,13 @@
     "seam screw X7 Y77 ring to R2.99"
   ],
   "fit_mm": {
-    "StartZ": 194.95,
-    "EndZ": 271.0,
-    "Span": 76.05,
-    "SeamY": 66.5,
-    "ReturnY": 73.0,
+    "StartZ": 217.95,
+    "EndZ": 260.45,
+    "Span": 42.5,
+    "EndMargin": 2.0,
+    "ReturnY": 67.5,
+    "SpineStartZ": 194.95,
+    "SpineEndZ": 271.0,
     "XTNear": 165.7,
     "FirstSocket": 185.7,
     "SecondSocket": 205.7,
@@ -27,6 +29,26 @@
     "CaseWidth": 204.0,
     "CaseDepth": 150.0,
     "CaseHeight": 369.0
+  },
+  "power_window": {
+    "z_mm": [
+      217.95,
+      260.45
+    ],
+    "rear_y_mm": 67.5,
+    "upper_slot_z_mm": [
+      270.0,
+      333.25
+    ],
+    "web_z_mm": 9.55,
+    "clearance_mm": 2.0,
+    "shells": [
+      "08",
+      "09",
+      "A1",
+      "A2"
+    ],
+    "gauge": "T1"
   },
   "airflow": {
     "plug_projection_mm": 22,
@@ -131,6 +153,12 @@
   },
   "xt_clearance": {
     "supported": false,
+    "third_vs_shell_mm3": {
+      "08_Lower_V6": 1662.6094,
+      "09_Upper_screen": 1553.3,
+      "A1_Lower_V2": 1662.6094,
+      "A2_Upper_plain": 1553.3
+    },
     "straight_lower_spine_mm3": 389.565,
     "stepped_ITX_PCB_mm3": 451.758
   },
@@ -141,5 +169,5 @@
     "CoolerHeight": 67,
     "screen_lower_shell_mm3": 33.3675
   },
-  "edit_test": "PASS, changed CpuX, CpuZ, CoolerHeight, FirstSocket, XTNear and Outboard in memory only"
+  "edit_test": "PASS, changed CpuX, CpuZ, CoolerHeight, FirstSocket, SecondSocket, XTNear, RearOverhang and Outboard in memory only"
 }

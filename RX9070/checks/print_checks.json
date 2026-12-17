@@ -93,8 +93,8 @@
         170.0
       ],
       "mesh_tolerance": 0,
-      "volume": 419090.247,
-      "triangles": 54984,
+      "volume": 421670.151,
+      "triangles": 54972,
       "file": "01_Main/08_Lower_V6.stl"
     },
     {
@@ -105,8 +105,8 @@
         139.0
       ],
       "mesh_tolerance": 0,
-      "volume": 346078.098,
-      "triangles": 47298,
+      "volume": 350688.387,
+      "triangles": 47474,
       "file": "01_Main/09_Upper_screen.stl"
     },
     {
@@ -165,8 +165,8 @@
         170.0
       ],
       "mesh_tolerance": 0,
-      "volume": 397122.697,
-      "triangles": 55120,
+      "volume": 399702.602,
+      "triangles": 55108,
       "file": "02_Options/A1_Lower_V2.stl"
     },
     {
@@ -177,8 +177,8 @@
         139.0
       ],
       "mesh_tolerance": 0,
-      "volume": 367337.39,
-      "triangles": 47544,
+      "volume": 371947.685,
+      "triangles": 47720,
       "file": "02_Options/A2_Upper_plain.stl"
     },
     {
@@ -225,8 +225,8 @@
         12.0
       ],
       "mesh_tolerance": 0,
-      "volume": 130285.03,
-      "triangles": 16230,
+      "volume": 130285.031,
+      "triangles": 16232,
       "file": "01_Main/16_Top_frame.stl"
     },
     {
@@ -268,12 +268,12 @@
     {
       "id": "T1_Power_gauge",
       "print_size": [
-        235.5,
+        224.95,
         29.0,
         12.0
       ],
       "mesh_tolerance": 0,
-      "volume": 5139.12,
+      "volume": 4961.88,
       "triangles": 96,
       "file": "00_Test/T1_Power_gauge.stl"
     },

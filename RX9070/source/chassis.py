@@ -38,20 +38,16 @@ def settings():
     for k in ('FirstSocket','SecondSocket','SocketY','OutsideA','OutsideB','OutsideY','InnerY','TopRowY','CardLength'):
         setattr(f,k,RX[k])
     for k,v,tip in [
-        ('XTNear',XT_NEAR,'窗口与试尺的近端基准，XT 暂停支持'),
+        ('XTNear',XT_NEAR,'仅作试尺近端参考刻口，XT 暂停支持'),
         ('Outboard',RX['Outboard'],'180° 弯头超出供电侧外罩 W 的距离'),
         ('RearOverhang',RX['RearOverhang'],'180° 弯头超出背板 B 的距离'),
-        ('SeamY',66.5,'上下壳接缝处缺口终点，保留 Y=67 的定位榫'),
         ('TabX',15.65,'下中梁近端台阶 X，保护 X=20.15 的主板孔'),
         ('TabZ',201.6,'下中梁宽槽起点，保护 Z=197.1 的主板孔')]:
         f.addProperty('App::PropertyLength',k,'07 PRIME  窗口与弯头',tip)
         setattr(f,k,v)
     f.PlugWidth=PLUG_WIDTH
-    f.setExpression('StartZ','PortPlane + XTNear - PlugWidth / 2 - EndMargin')
-    # Keep 3 mm of metal/plastic at the seam screw and open into the existing tie slot
-    # at the upper end, instead of leaving a thin bridge to the next cutout.
-    f.ReturnY=73
-    f.setExpression('EndZ','max(271 mm; PortPlane + SecondSocket + PlugWidth / 2 + EndMargin)')
+    f.setExpression('ReturnY','51 mm + RearOverhang + EndMargin')
+    f.setEditorMode('ReturnY',1)
     for i,x in enumerate([RX['TailX']+j*RX['TailPitch'] for j in range(3)]):
         sk=d.getObject('TailSlot'+suffix(i)).Base
         p=sk.Placement
@@ -67,26 +63,12 @@ def suffix(j):
     return '%03d'%j if j else ''
 
 def cuts():
-    # At the joint only open up to Y=66.5. Both versions retain the registration tooth.
-    for tail in ('','001'):
-        lower=d.getObject('BottomHoles'+tail)
-        upper=d.getObject('TwinSocketNotch'+tail)
-        low=block('SeamLow','下壳 · 接缝让位',('Fit.LeftX - 2 mm',23,'Fit.StartZ'),
-                  ('19 mm - Fit.LeftX','Fit.SeamY - 23 mm','216 mm - Fit.StartZ'))
-        lower.Tool.Links=lower.Tool.Links+[low]
-        high=block('SeamHigh','上壳 · 接缝处窄槽',('Fit.LeftX - 2 mm',23,'Fit.StartZ'),
-                   ('19 mm - Fit.LeftX','Fit.SeamY - 23 mm','216 mm - Fit.StartZ'))
-        wide=upper.Tool
-        wide.Label='双 8-pin · 上壳让位'
-        wide.setExpression('Placement.Base.z','215 mm')
-        wide.setExpression('Height','Fit.EndZ - 215 mm')
-        upper.Tool=combined(wide,high)
     # The motherboard hole at (20.15,197.10) is not expendable.
     win=d.SpineLowerWindow
     win.setExpression('Placement.Base.z','Fit.TabZ')
-    win.setExpression('Height','Fit.EndZ + 3 mm - Fit.TabZ')
-    lip=block('SpineToe','下中梁 · 近端窄槽',('Fit.LeftX - 2 mm',23,'Fit.StartZ'),
-              ('Fit.TabX - Fit.LeftX + 2 mm','Fit.ReturnY - 23 mm','Fit.TabZ + 1 mm - Fit.StartZ'))
+    win.setExpression('Height','Fit.SpineEndZ + 3 mm - Fit.TabZ')
+    lip=block('SpineToe','下中梁 · 近端窄槽',('Fit.LeftX - 2 mm',23,'Fit.SpineStartZ'),
+              ('Fit.TabX - Fit.LeftX + 2 mm','max(73 mm; Fit.ReturnY) - 23 mm','Fit.TabZ + 1 mm - Fit.SpineStartZ'))
     d.LowerReturn.Tool=combined(win,lip)
     tick=block('XTTick','近端刻口 · 干涉核对用',(-1,4,'Fit.XTNear - 0.4 mm'),(5,5,.8))
     d.TestGaugeTools.Links=d.TestGaugeTools.Links+[tick]

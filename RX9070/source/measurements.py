@@ -18,5 +18,12 @@ RX=coordinates(READINGS)
 # Identical ASUS views place the additional socket one pitch closer to the I/O end.
 # This is an estimate, not a measurement of the XT.
 XT_NEAR=round(2*RX['FirstSocket']-RX['SecondSocket'],3)
-PLUG_WIDTH=18.5   # unmeasured width along the long axis, from original FF04
+# User measurement, PRIME RX 9070 OC, 2026-12-17: one 180-degree adapter
+# measures 30.4 x 18 mm (assumed across card thickness x along card length).
+# Keep the wider CAD envelope so the shell and T1 both retain a 42.5 mm window.
+PLUG_WIDTH=18.5
+# Design clearance for the two 180-degree adapters, independent of the XT estimate.
+SHELL_MARGIN=2.
+WINDOW_LOW=round(A+RX['FirstSocket']-PLUG_WIDTH/2-SHELL_MARGIN,4)
+WINDOW_HIGH=round(A+RX['SecondSocket']+PLUG_WIDTH/2+SHELL_MARGIN,4)
 COMMON='FF04_PRIME_2x3x_Adaptive'
